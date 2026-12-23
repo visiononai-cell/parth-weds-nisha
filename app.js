@@ -316,7 +316,7 @@
     var i0 = Math.max(0, Math.min(N - 1, Math.floor(p))), i1 = Math.min(N - 1, i0 + 1), k = sm(p - i0);
     var A = SKY[SCN[i0].art] || SKY.bless, B = SKY[SCN[i1].art] || SKY.bless, C = [mix(A[0], B[0], k), mix(A[1], B[1], k), mix(A[2], B[2], k)], night = A[3] + (B[3] - A[3]) * k;
     var hy = h * (HOR + 0.055 * (1 - wide)), cx = side ? w * 0.74 : w / 2, U = h * 0.1 * EYE, cam = p * GAP - EYE, camX = sceneX(p), i, a, y, it;
-    g.setTransform(res, 0, 0, res, 0, 0); g.globalAlpha = 1;
+    g.setTransform(res, 0, 0, res, 0, 0); g.globalAlpha = 1; g.imageSmoothingQuality = 'high'; // small pictures stay clean
     var sky = g.createLinearGradient(0, 0, 0, hy); sky.addColorStop(0, rgb(C[0])); sky.addColorStop(0.55, rgb(C[1])); sky.addColorStop(1, rgb(C[2]));
     g.fillStyle = sky; g.fillRect(0, 0, w, hy + 1);
     // stars and moon, or a soft sun
@@ -340,7 +340,7 @@
     var L = [];
     for (i = 0; i < items.length; i++) {
       it = items[i]; var im = it.id === 'lights' ? glow : IMG[it.id]; if (!im) continue;
-      var X = it.xp + (it.xd - it.xp) * wide, z = it.z, fx = it.o.f ? -1 : 1, rot = 0, up = it.o.up || 0, roll = 0, tall = 1;
+      var X = it.xp + (it.xd - it.xp) * wide, z = it.z, fx = it.o.f ? -1 : 1, rot = 0, up = it.o.up || 0, roll = 0, tall = 1, shut = null, sha = 0;
       if (it.sc === Math.floor(it.sc)) { X += it.sc % 2 ? 7.6 + 4.4 * wide : 0; } else X += sceneX(it.sc); X -= camX;
       var dd = z - cam; if (it.ring >= 0) { var th = it.ring * 6.283 + time * 0.2, R = 1.5 + wide * 1.7; X += Math.cos(th) * R; z += Math.sin(th) * (0.95 + wide * 0.35); dd = z - cam; }
       if (dd < 1.3 || dd > 19) continue;
@@ -349,8 +349,9 @@
       if (STEP[it.id] && !calm) { // step, hop, step, hop: each beat swaps the drawing at the top of the hop
         var bt = time * 1.9 + it.ph * 0.5, bf = bt - Math.floor(bt); if (Math.floor(bt + 0.5) % 2 && IMG[it.id + 'b']) im = IMG[it.id + 'b'];
         up += Math.sin(bf * 3.1416) * 0.1; tall = 1 - Math.pow(1 - Math.sin(bf * 3.1416), 6) * 0.035;
-      } else if (BLINK[it.id] && !calm) { // breathe, and blink now and then
-        tall = 1 + Math.sin(time * 1.5 + it.ph) * 0.004; if ((time + it.ph * 1.3) % 4.3 < 0.13 && IMG[it.id + '_blink']) im = IMG[it.id + '_blink'];
+      } else if ((BLINK[it.id] || it.o.sway) && !calm) { // breathe, sway a little, and close the eyes softly now and then
+        tall = 1 + Math.sin(time * 1.5 + it.ph) * 0.005; rot = Math.sin(time * 0.8 + it.ph) * 0.007;
+        var bk = (time + it.ph * 1.3) % 4.3 / 0.26; if (bk < 1 && IMG[it.id + '_blink']) { shut = IMG[it.id + '_blink']; sha = Math.min(1, Math.sin(bk * 3.1416) * 1.5); }
       }
       if (it.id === 'float') { up = Math.sin(time * 0.9 + it.ph) * 0.02; rot = Math.sin(time * 0.7 + it.ph) * 0.012; }
       if (it.id === 'parasol') rot = Math.sin(time * 0.8) * 0.02;
@@ -359,7 +360,7 @@
       var S = U / dd, wd = it.o.w, H, WW;
       if (wd) { WW = (wd.length ? wd[0] + (wd[1] - wd[0]) * wide : wd) * S; H = WW * im.height / im.width; } else { H = it.h * S; WW = H * im.width / im.height; if (it.id === 'lights') WW = 20 * S; }
       var sxx = cx + X * S; if (sxx + WW / 2 < 0 || sxx - WW / 2 > w) continue;
-      L.push({ im: im, id: it.id, z: z, x: sxx, y: hy + 2 * S, W: WW, H: H, al: al, fx: fx, rot: rot, up: up * S, a: it.o.a == null ? 1 : it.o.a, S: S, ph: it.ph, flat: !!wd, tall: tall, roll: roll, air: up > 0.6 || it.id === 'float' || it.id === 'lights', foot: FOOT[it.id] || 0 });
+      L.push({ im: im, shut: shut, sha: sha, id: it.id, z: z, x: sxx, y: hy + 2 * S, W: WW, H: H, al: al, fx: fx, rot: rot, up: up * S, a: it.o.a == null ? 1 : it.o.a, S: S, ph: it.ph, flat: !!wd, tall: tall, roll: roll, air: up > 0.6 || it.id === 'float' || it.id === 'lights', foot: FOOT[it.id] || 0 });
     }
     L.sort(function (m, n) { return n.z - m.z; });
 
@@ -378,7 +379,7 @@
       it = L[i];
       if (it.id === 'lights') { g.globalAlpha = it.al; g.save(); g.translate(it.x, it.y); lamps(g, it.S, time); g.restore(); continue; }
       if (!it.flat && !it.air) { var sw = it.W * (it.id === 'gate' || it.id === 'truss' ? 0 : 0.86), sh = Math.min(it.S * 0.34, sw * 0.2); g.globalAlpha = it.al * (1 - Math.min(0.5, it.up / it.S * 3)); if (sw) g.drawImage(shade, it.x - sw / 2, it.y - sh * 0.55, sw, sh); }
-      g.globalAlpha = it.al; g.save(); g.translate(it.x, it.y - it.up); if (it.rot && it.up > it.S * 0.6) { g.translate(0, -it.H); g.rotate(it.rot); g.translate(0, it.H); } else if (it.rot) g.rotate(it.rot); g.scale(it.fx, it.tall); g.drawImage(it.im, -it.W / 2, -it.H * (it.a - it.foot), it.W, it.H);
+      g.globalAlpha = it.al; g.save(); g.translate(it.x, it.y - it.up); if (it.rot && it.up > it.S * 0.6) { g.translate(0, -it.H); g.rotate(it.rot); g.translate(0, it.H); } else if (it.rot) g.rotate(it.rot); g.scale(it.fx, it.tall); g.drawImage(it.im, -it.W / 2, -it.H * (it.a - it.foot), it.W, it.H); if (it.shut) { g.globalAlpha = it.al * it.sha; g.drawImage(it.shut, -it.W / 2, -it.H * (it.a - it.foot), it.W, it.H); g.globalAlpha = it.al; }
       if (it.id === 'car' && IMG.wheel) for (n = 0; n < 2; n++) { var wr = it.H * 0.0868; g.save(); g.translate(((n ? 1062 : 230) / 1300 - 0.5) * it.W, (946 / 1060 - 1 + it.foot) * it.H); g.rotate(it.roll * it.S / wr); g.drawImage(IMG.wheel, -wr * 1.196, -wr * 1.196, wr * 2.392, wr * 2.392); g.restore(); }
       var fl = FL[it.id]; if (fl) for (var n = 0; n < fl.length; n++) flame(g, (fl[n][0] - 0.5) * it.W, -it.H + fl[n][1] * it.H, (it.id === 'randal' ? it.S * 0.13 : it.id === 'diya' ? it.H * 0.42 : it.id === 'float' ? it.H * 0.3 : it.S * 0.11) * fl[n][2], time, it.ph, night);
       g.restore();
