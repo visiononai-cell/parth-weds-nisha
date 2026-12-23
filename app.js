@@ -462,7 +462,7 @@
     });
   }
   function show(id) { return one(id).then(function () { $('bar').style.width = Math.round(++done / now0.length * 100) + '%'; }); }
-  var fonts = document.fonts && document.fonts.load ? Promise.all(['Shrikhand', '700 20px "Mukta Vaani"'].map(function (x, i) { return document.fonts.load(i ? x : '20px Shrikhand', 'અA'); })).catch(function () {}) : null;
+  var fonts = document.fonts && document.fonts.load ? Promise.all(['Rasa', '700 20px "Mukta Vaani"'].map(function (x, i) { return document.fonts.load(i ? x : '20px Rasa', 'અA'); })).catch(function () {}) : null;
   var start = function () { if (ready) return; ready = true; last = performance.now(); layout(true); showCards(); document.body.classList.remove('loading'); $('loader').classList.add('done'); setTimeout(function () { $('loader').style.display = 'none'; }, 800); };
   Promise.all(now0.map(show).concat(fonts)).then(function () { later.forEach(one); setTimeout(start, 500); }); // the later scenes load while the first ones play
   setTimeout(start, 20000); // very slow line: begin with whatever has arrived
