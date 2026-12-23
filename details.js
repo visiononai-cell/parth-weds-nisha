@@ -117,13 +117,15 @@ window.WEDDING = {
   // Optional: blink (same picture, eyes closed), tall (height in the garba circle),
   // at: [left-right on a phone, left-right on a computer, depth, height] to choose the exact spot.
   people: [
-    { picture: "art/jayaben.webp", blink: "art/jayaben_blink.webp", scene: "family", at: [-1.5, -2, 0, 2.75] },
-    { picture: "art/gopi.webp", blink: "art/gopi_blink.webp", scene: "family", at: [-0.58, -0.8, 0, 2.8] },
-    { picture: "art/arnavi.webp", blink: "art/arnavi_blink.webp", scene: "family", at: [0.4, 0.5, -0.2, 2] },
-    { picture: "art/shubham.webp", blink: "art/shubham_blink.webp", scene: "family", at: [1.45, 2, 0, 2.9] },
+    { picture: "art/lavjibhai.webp", blink: "art/lavjibhai_blink.webp", scene: "family", at: [-1.74, -2.5, 0, 2.75] },
+    { picture: "art/jayaben.webp", blink: "art/jayaben_blink.webp", scene: "family", at: [-0.95, -1.4, 0, 2.65] },
+    { picture: "art/gopi.webp", blink: "art/gopi_blink.webp", scene: "family", at: [-0.13, -0.25, 0, 2.7] },
+    { picture: "art/arnavi.webp", blink: "art/arnavi_blink.webp", scene: "family", at: [0.7, 0.8, -0.2, 1.95] },
+    { picture: "art/shubham.webp", blink: "art/shubham_blink.webp", scene: "family", at: [1.6, 2.1, 0, 2.8] },
     { picture: "art/jayaben.webp", blink: "art/jayaben_blink.webp", scene: "haldi", at: [-1.35, -2.2, 0, 2.7] },
     { picture: "art/gopi.webp", blink: "art/gopi_blink.webp", scene: "haldi", at: [1.35, 2.2, 0, 2.75] },
-    { picture: "art/arnavi.webp", blink: "art/arnavi_blink.webp", scene: "garba", at: [-1.4, -3.1, -0.5, 2] }
+    { picture: "art/arnavi.webp", blink: "art/arnavi_blink.webp", scene: "garba", at: [-1.4, -3.1, -0.5, 2] },
+    { picture: "art/lavjibhai.webp", blink: "art/lavjibhai_blink.webp", scene: "jaan", at: [-1.6, -4.5, -0.5, 2.6] }
   ],
 
   // Shows a small "try a guest name" box. Must be false on the real site.
