@@ -381,7 +381,8 @@
       g.restore();
     }
     // garland across the top at the start and the end
-    var tor = Math.max(1 - p * 2.2, 0), im2 = IMG.toran; if (im2 && tor > 0) { var tw2 = Math.max(w, h * 0.95), th2 = tw2 * im2.height / im2.width; g.globalAlpha = 1; g.drawImage(im2, w / 2 - tw2 / 2, -th2 * (0.42 + (1 - tor)) , tw2, th2); }
+    var tor = Math.max(1 - p * 2.2, 0), im2 = IMG.toran; if (im2 && tor > 0) { var tw2 = Math.max(w, h * 0.95), th2 = tw2 * im2.height / im2.width; g.globalAlpha = 1; g.save(); if (w > h * 0.7) { g.beginPath(); g.rect(0, 0, w / 2 - tw2 * 0.06, h); g.rect(w / 2 + tw2 * 0.06, 0, w, h); g.clip(); } // on wide screens the middle strand would hang behind the names
+      g.drawImage(im2, w / 2 - tw2 / 2, -th2 * (0.42 + (1 - tor)) , tw2, th2); g.restore(); }
     // falling petals
     var pt = DROP[SCN[Math.round(p)].art] ? yellowPetal() : IMG.petal; if (!calm && pt) for (i = 0; i < petals.length * (0.5 + wide * 0.5); i++) { a = petals[i]; var py = ((a[1] + time * 0.035 * a[4]) % 1.1) * h - 20, px = ((a[0] + Math.sin(time * 0.5 + a[3]) * 0.05 + time * 0.008) % 1.05) * w, ps = h * 0.016 * a[2]; g.globalAlpha = 0.85; g.save(); g.translate(px, py); g.rotate(time * a[4] + a[3]); g.scale(1, 0.55 + 0.45 * Math.sin(time * 2 * a[4] + a[3])); g.drawImage(pt, -ps / 2, -ps * 0.6, ps, ps * 1.2); g.restore(); }
     g.globalAlpha = 1;
