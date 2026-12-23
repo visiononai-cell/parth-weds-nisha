@@ -20,7 +20,7 @@ window.WEDDING = {
 
   // The two families page, one line per entry. Delete both to drop the page
   groomFamily: { title: { gu: "લાઠીયા પરિવાર", en: "Lathiya family" },
-    names: { gu: ["જયાબેન તથા લવજીભાઈ", "ચિરાગ તથા ગોપી", "અર્નવી"], en: ["Jayaben and Lavjibhai", "Chirag and Gopi", "Arnavi"] } },
+    names: { gu: ["જયાબેન તથા લવજીભાઈ", "ચિરાગ તથા ગોપી", "ટ્વિંકલ", "અર્નવી"], en: ["Jayaben and Lavjibhai", "Chirag and Gopi", "Twinkle", "Arnavi"] } },
   brideFamily: { title: { gu: "ગેડિયા પરિવાર", en: "Gediya family" },
     names: { gu: ["મિનાલીબેન તથા ધીરુભાઈ", "શુભમ"], en: ["Minaliben and Dhirubhai", "Shubham"] } },
 
@@ -117,17 +117,18 @@ window.WEDDING = {
   // Optional: blink (same picture, eyes closed), tall (height in the garba circle),
   // at: [left-right on a phone, left-right on a computer, depth, height] to choose the exact spot.
   people: [
-    { picture: "art/lavjibhai.webp", blink: "art/lavjibhai_blink.webp", scene: "family", at: [-1.72, -2.85, 0, 2.6] },
-    { picture: "art/jayaben.webp", blink: "art/jayaben_blink.webp", scene: "family", at: [-0.94, -1.78, 0, 2.6] },
-    { picture: "art/chirag.webp", blink: "art/chirag_blink.webp", scene: "family", at: [-0.16, -0.75, 0, 2.8] },
-    { picture: "art/gopi.webp", blink: "art/gopi_blink.webp", scene: "family", at: [0.66, 0.3, 0, 2.68] },
-    { picture: "art/arnavi.webp", blink: "art/arnavi_blink.webp", scene: "family", at: [1.2, 1.32, -0.45, 1.6] },
-    { picture: "art/shubham.webp", blink: "art/shubham_blink.webp", scene: "family", at: [1.74, 2.6, 0, 2.85] },
+    { picture: "art/lavjibhai.webp", blink: "art/lavjibhai_blink.webp", scene: "family", at: [-1.84, -2.95, 0, 2.6] },
+    { picture: "art/jayaben.webp", blink: "art/jayaben_blink.webp", scene: "family", at: [-1.22, -2, 0, 2.55] },
+    { picture: "art/twinkle.webp", scene: "family", at: [-0.62, -1.08, 0, 2.68] },
+    { picture: "art/chirag.webp", scene: "family", at: [0.02, -0.1, 0, 2.75] },
+    { picture: "art/gopi.webp", blink: "art/gopi_blink.webp", scene: "family", at: [0.68, 0.88, 0, 2.62] },
+    { picture: "art/arnavi.webp", blink: "art/arnavi_blink.webp", scene: "family", at: [1.24, 1.75, -0.45, 1.62] },
+    { picture: "art/shubham.webp", blink: "art/shubham_blink.webp", scene: "family", at: [1.78, 2.85, 0, 2.8] },
     { picture: "art/jayaben.webp", blink: "art/jayaben_blink.webp", scene: "haldi", at: [-1.35, -2.2, 0, 2.7] },
     { picture: "art/gopi.webp", blink: "art/gopi_blink.webp", scene: "haldi", at: [1.35, 2.2, 0, 2.75] },
     { picture: "art/arnavi.webp", blink: "art/arnavi_blink.webp", scene: "garba", at: [-1.4, -3.1, -0.5, 2] },
     { picture: "art/lavjibhai.webp", blink: "art/lavjibhai_blink.webp", scene: "jaan", at: [-1.6, -4.5, -0.5, 2.6] },
-    { picture: "art/chirag.webp", blink: "art/chirag_blink.webp", scene: "jaan", at: [1.7, 4.9, -0.5, 2.65] }
+    { picture: "art/chirag.webp", scene: "jaan", at: [1.7, 4.9, -0.5, 2.65] }
   ],
 
   // Shows a small "try a guest name" box. Must be false on the real site.
