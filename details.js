@@ -117,12 +117,12 @@ window.WEDDING = {
   // Optional: blink (same picture, eyes closed), tall (height in the garba circle),
   // at: [left-right on a phone, left-right on a computer, depth, height] to choose the exact spot.
   people: [
-    { picture: "art/lavjibhai.webp", blink: "art/lavjibhai_blink.webp", scene: "family", at: [-1.74, -2.7, 0, 2.75] },
-    { picture: "art/jayaben.webp", blink: "art/jayaben_blink.webp", scene: "family", at: [-0.94, -1.75, 0, 2.65] },
-    { picture: "art/chirag.webp", blink: "art/chirag_blink.webp", scene: "family", at: [-0.1, -0.75, 0, 2.8] },
-    { picture: "art/gopi.webp", blink: "art/gopi_blink.webp", scene: "family", at: [0.72, 0.2, 0, 2.7] },
-    { picture: "art/arnavi.webp", blink: "art/arnavi_blink.webp", scene: "family", at: [0.62, 1.1, -0.45, 1.75] },
-    { picture: "art/shubham.webp", blink: "art/shubham_blink.webp", scene: "family", at: [1.64, 2.35, 0, 2.8] },
+    { picture: "art/lavjibhai.webp", blink: "art/lavjibhai_blink.webp", scene: "family", at: [-1.72, -2.85, 0, 2.6] },
+    { picture: "art/jayaben.webp", blink: "art/jayaben_blink.webp", scene: "family", at: [-0.94, -1.78, 0, 2.6] },
+    { picture: "art/chirag.webp", blink: "art/chirag_blink.webp", scene: "family", at: [-0.16, -0.75, 0, 2.8] },
+    { picture: "art/gopi.webp", blink: "art/gopi_blink.webp", scene: "family", at: [0.66, 0.3, 0, 2.68] },
+    { picture: "art/arnavi.webp", blink: "art/arnavi_blink.webp", scene: "family", at: [1.2, 1.32, -0.45, 1.6] },
+    { picture: "art/shubham.webp", blink: "art/shubham_blink.webp", scene: "family", at: [1.74, 2.6, 0, 2.85] },
     { picture: "art/jayaben.webp", blink: "art/jayaben_blink.webp", scene: "haldi", at: [-1.35, -2.2, 0, 2.7] },
     { picture: "art/gopi.webp", blink: "art/gopi_blink.webp", scene: "haldi", at: [1.35, 2.2, 0, 2.75] },
     { picture: "art/arnavi.webp", blink: "art/arnavi_blink.webp", scene: "garba", at: [-1.4, -3.1, -0.5, 2] },

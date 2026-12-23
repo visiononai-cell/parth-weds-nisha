@@ -252,7 +252,7 @@
           if (BLINK[id]) names[id + '_blink'] = 'art/' + id + '_blink.webp';
           if (id === 'car') names.wheel = 'art/wheel.webp';
         }
-        items.push({ id: id, sc: i, xp: a[1], xd: a[2], z: i * GAP + a[3], h: a[4], o: o, ring: r, ph: rnd() * 6.28 });
+        items.push({ id: id, sc: i, xp: a[1], xd: a[2], z: i * GAP + a[3], h: a[4] * (id === 'groom' || id === 'groom_mala' ? 1.1 : 1), o: o, ring: r, ph: rnd() * 6.28 });
       });
       if (i < N - 1) for (var k = 0; k < 3; k++) { // lotuses drifting between scenes
         var sg = k % 2 ? 1 : -1; items.push({ id: 'float', sc: i + (k + 1) / 4, xp: sg * (0.9 + rnd()), xd: sg * (2 + rnd() * 4), z: i * GAP + 7.4 + k * 1.2, h: 0.55, o: {}, ring: -1, ph: rnd() * 6.28 });
