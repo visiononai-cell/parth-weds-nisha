@@ -187,7 +187,7 @@
       ISLE(-4.6, -7.4, 4.4, 5), ISLE(4.6, 7.4, 4.4, 5), ['mango', -4.6, -7.4, 4.4, 5.2], ['blossom', 4.6, 7.4, 4.4, 5.2], ['float', -1.3, -4, -1.7, 0.42], ['float', 1.3, 4, -1.7, 0.42], ['lotus', -1.9, -6, -2.5, 1.3, { f: 1 }], ['lotus', 1.9, 6, -2.5, 1.3]],
     randal: [DAIS([4.8, 7]), ['randal', 0, 0, -0.05, 2.1], ['lamp', -1.95, -2.75, 0.9, 3], ['lamp', 1.95, 2.75, 0.9, 3], ['swag', 0, 0, 1.4, 2.6, { up: 1.75 }], ['kalash', -1.55, -3, -0.5, 0.95], ['kalash', 1.55, 3, -0.5, 0.95],
       ISLE(-4, -6.6, 4, 5), ISLE(4, 6.6, 4, 5), ['banana', -2.7, -4.6, 2.6, 4.6], ['banana', 2.7, 4.6, 2.6, 4.6, { f: 1 }], ['mango', -4.2, -7.2, 4, 5.2], ['blossom', 4.2, 7.2, 4, 5.2, { f: 1 }], ['float', -1.3, -4.2, -1.7, 0.42], ['float', 1.3, 4.2, -1.7, 0.42]],
-    haldi: [DAIS([4.8, 7]), ['drape_y', 0, 0, 1, 4.35], ['groom_haldi', 0, 0, -0.05, 3.05], ['haldi', 0, 0, -0.75, 0.52], ['kalash', -1.75, -3.6, 0.2, 1.1], ['kalash', 1.75, 3.6, 0.2, 1.1], ['garbaW1', -9, -2.55, -0.1, 3.1], ['garbaM1', 9, 2.55, -0.1, 3.1, { f: 1 }],
+    haldi: [DAIS([4.8, 7]), ['drape_y', 0, 0, 1, 4.35], ['groom_haldi', 0, 0, -0.05, 3.05], ['haldi', 0, 0, -0.75, 0.52], ['kalash', -1.75, -3.6, 0.2, 1.1], ['kalash', 1.75, 3.6, 0.2, 1.1], ['garbaW1', -9, -2.55, -0.1, 3.1, { fill: 1 }], ['garbaM1', 9, 2.55, -0.1, 3.1, { f: 1, fill: 1 }],
       ISLE(-4.2, -7.4, 4, 5), ISLE(4.2, 7.4, 4, 5), ['mango', -4, -7.4, 4, 5.2], ['mango', 4, 7.4, 4, 5.2, { f: 1 }], ['float', -1.4, -4, -1.8, 0.4], ['float', 1.4, 4, -1.8, 0.4]],
     mehndi: [DAIS([4.8, 7]), ['drape_g', 0, 0, 1.1, 4.35], ['poufs', 0, 0, 0.65, 0.92], ['bride_mehndi', 0, 0, -0.05, 2.95], ['mehndi', 0, 0, -0.8, 0.4], ['peacock', -1.95, -3.4, 0.4, 2.2], ['peacock', 1.95, 3.4, 0.4, 2.2, { f: 1 }],
       ISLE(-4.2, -7, 4, 5), ISLE(4.2, 7, 4, 5), ['blossom', -4, -7, 4, 5.4], ['blossom', 4, 7, 4, 5.4, { f: 1 }], ['float', -1.4, -4, -1.8, 0.4], ['float', 1.4, 4, -1.8, 0.4]],
@@ -234,12 +234,13 @@
     items = [];
     var used = { couple: 0, family: 0, garba: 0, jaan: 0, haldi: 0, mehndi: 0 }, need = {};
     SCN.forEach(function (s, i) {
-      var list = (ART[s.art] || ART.bless).slice();
+      var own = (W.people || []).some(function (p) { return p.scene === s.art; }); // our own people take the place of the stand-ins
+      var list = (ART[s.art] || ART.bless).filter(function (a) { return !(own && a[5] && a[5].fill); });
       (W.people || []).forEach(function (p, n) {
         if (p.scene !== s.art || !p.picture) return;
-        names['p' + n] = p.picture;
-        if (s.art === 'garba') { list.push(['~p' + n, 6 + used.garba++, 0, 0.6, 3]); return; }
-        var q = SPOT[s.art] && SPOT[s.art][used[s.art]++]; if (q) list.push(['p' + n, q[0], q[1], q[2], q[3], { sway: 1 }]);
+        names['p' + n] = p.picture; if (p.blink) names['p' + n + '_blink'] = p.blink;
+        if (s.art === 'garba' && !p.at) { list.push(['~p' + n, 6 + used.garba++, 0, 0.6, p.tall || 3]); return; }
+        var q = p.at || (SPOT[s.art] && SPOT[s.art][used[s.art]++]); if (q) list.push(['p' + n, q[0], q[1], q[2], q[3], { sway: 1 }]);
       });
       var ring = list.filter(function (a) { return a[0][0] === '~'; }).length;
       list.forEach(function (a) {
