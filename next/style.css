@@ -103,7 +103,7 @@ dd{font-weight:700;overflow-wrap:anywhere}
 @media (prefers-reduced-motion:reduce){#tip{transition:none;transform:none}.nudge #lang{animation:none}}
 @media (max-width:389px){.controls{gap:7px;right:8px}#lang{padding:0 3px}#lang button{padding:0 7px 3px;font-size:16px}#lang [aria-pressed=true]::after{left:7px;right:7px}#tip{padding:0 9px;font-size:14px!important}.controls:has(#sound:not([hidden])) #tip{display:none}}
 svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-#steps{position:fixed;right:2px;top:50%;transform:translateY(-50%);z-index:5;display:grid}
+#steps{position:fixed;right:2px;top:64%;transform:translateY(-50%);z-index:5;display:grid}
 #steps button{width:30px;height:30px;padding:0;display:grid;place-items:center}
 #steps button::before{content:"";width:9px;height:9px;border-radius:50%;background:#fff5dc;box-shadow:0 0 0 1.5px #b9771f;transition:transform .3s,background .3s}
 #steps [aria-current]::before{background:#8b1638;transform:scale(1.45)}

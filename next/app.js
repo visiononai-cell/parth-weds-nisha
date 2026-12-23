@@ -43,7 +43,7 @@
       left: 'Until the wedding', d: 'Days', h: 'Hours', m: 'Minutes', s: 'Seconds',
       noDate: 'The date will be shared soon', today: 'Today is the day', past: 'Thank you for your blessings',
       reply: 'Reply on WhatsApp', call: 'Call', noPhone: 'The phone number is not added yet',
-      wa: 'Jai Shree Krishna 🙏\nWe will be there for the wedding.', from: 'With love,',
+      wa: 'Jai Shree Krishna 🙏\nWe will be there for the wedding.', from: 'Invited with love by the',
       hint: 'Scroll to move ahead', hintWho: 'Tap anyone to say hello', hintDay: 'Tap a function to see it', page: 'Page', soundOn: 'Turn music on', soundOff: 'Turn music off',
       otherTip: 'ગુજરાતીમાં વાંચવું છે?', tryName: 'Guest name', show: 'Show', title: 'Wedding invitation'
     }
@@ -333,11 +333,11 @@
   }
 
   // people and things a guest can touch
-  var PERSON = /^(p\d+|groom|bride)/, HOP = 0.85, seen = [], bits = [], parX = 0, parTo = 0, tagIt = null, used1 = {};
+  var PERSON = /^(p\d+|groom|bride)/, HOP = 0.85, BIG = /^(mango|blossom|banana|pavilion|haveli|gate|truss|drape|swag|lights|lawn|isle|dais|kund|poufs|toran)/, seen = [], bits = [], parX = 0, parTo = 0, tagIt = null, used1 = {};
   function label(it) { return it.o && it.o.name ? v(it.o.name) : /^groom/.test(it.id) ? v(W.groom) : /^bride/.test(it.id) ? v(W.bride) : ''; }
   function under(x, y) { // the front-most thing at this point
     for (var i = seen.length - 1; i >= 0; i--) {
-      var q = seen[i]; if (q.flat || q.al < 0.5 || q.id === 'lights' || q.id === 'gate' || q.id === 'truss' || /^drape/.test(q.id)) continue;
+      var q = seen[i]; if (q.flat || q.al < 0.5 || BIG.test(q.id)) continue;
       var hw = q.W * (PERSON.test(q.id) ? 0.36 : 0.45); if (Math.abs(x - q.x) < hw && y > q.y - q.up - q.H * 0.98 && y < q.y - q.up + 4) return q;
     } return null;
   }
@@ -428,7 +428,7 @@
     var pt = DROP[artOf(SCN[Math.round(p)])] ? yellowPetal() : IMG.petal; if (!calm && pt) for (i = 0; i < petals.length * (0.5 + wide * 0.5); i++) { a = petals[i]; var py = ((a[1] + time * 0.035 * a[4]) % 1.1) * h - 20, px = ((a[0] + Math.sin(time * 0.5 + a[3]) * 0.05 + time * 0.008) % 1.05) * w, ps = h * 0.016 * a[2]; g.globalAlpha = 0.85; g.save(); g.translate(px, py); g.rotate(time * a[4] + a[3]); g.scale(1, 0.55 + 0.45 * Math.sin(time * 2 * a[4] + a[3])); g.drawImage(pt, -ps / 2, -ps * 0.6, ps, ps * 1.2); g.restore(); }
     // petals thrown by a touch
     for (i = bits.length - 1; i >= 0; i--) {
-      a = bits[i]; var bt2 = time - a[5]; if (bt2 > 1.7 || bt2 < 0) { bits.splice(i, 1); continue; } var bi = a[7] ? IMG.petal : yellowPetal(); if (!bi) continue; var bs = h * 0.017 * a[6];
+      a = bits[i]; var bt2 = time - a[5]; if (bt2 > 1.7) { bits.splice(i, 1); continue; } if (bt2 < 0) bt2 = 0; var bi = a[7] ? IMG.petal : yellowPetal(); if (!bi) continue; var bs = h * 0.017 * a[6];
       g.globalAlpha = Math.min(1, (1.7 - bt2) * 1.6); g.save(); g.translate(a[0] + a[2] * h * 0.4 * bt2, a[1] + (a[3] * bt2 + 0.62 * bt2 * bt2) * h * 0.42); g.rotate(a[4] + bt2 * 5); g.scale(1, 0.5 + 0.5 * Math.sin(bt2 * 9 + a[4])); g.drawImage(bi, -bs / 2, -bs * 0.6, bs, bs * 1.2); g.restore();
     }
     g.globalAlpha = 1;
@@ -492,7 +492,7 @@
   function hand() { glide = null; movedAt = performance.now(); }
   sc.addEventListener('wheel', function (e) { if (Math.abs(e.deltaY) > 3) { if (!glide) byHand++; hand(); } }, { passive: true });
   sc.addEventListener('touchstart', function () { down = true; hand(); }, { passive: true });
-  ['touchend', 'touchcancel'].forEach(function (n) { sc.addEventListener(n, function (e) { if (e.touches && e.touches.length) return; down = false; movedAt = performance.now(); byHand++; }, { passive: true }); });
+  ['touchend', 'touchcancel'].forEach(function (n) { sc.addEventListener(n, function (e) { if (e.touches && e.touches.length) return; down = false; movedAt = performance.now(); byHand++; if (want && au.paused) play(); }, { passive: true }); });
   sc.addEventListener('mousedown', function () { glide = null; down = true; }); addEventListener('mouseup', function () { if (down) { down = false; movedAt = performance.now(); } });
   sc.addEventListener('click', function (e) { if (want && au.paused) play(); if (e.target.closest && e.target.closest('button,a,input')) return; touch(e.clientX, e.clientY); });
   sc.addEventListener('mousemove', function (e) { if (calm) return; parTo = (e.clientX / w - 0.5) * 0.5; if (!e.target.closest('button,a')) sc.style.cursor = under(e.clientX, e.clientY) ? 'pointer' : ''; });
