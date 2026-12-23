@@ -392,7 +392,7 @@
   function go(i, byHand) {
     i = Math.max(0, Math.min(N - 1, i)); if (byHand) { auto = false; hint(false); }
     if (i === to) return;
-    from = pos; to = i; t0 = performance.now(); dur = calm ? 1 : Math.min(4200, 1700 + 1800 * Math.abs(i - pos)); drag = 0; paintNav();
+    from = pos; to = i; t0 = -1; dur = calm ? 1 : Math.min(4200, 1700 + 1800 * Math.abs(i - pos)); drag = 0; paintNav();
   }
   function hint(on) { $('hint').hidden = !on; }
   function paintNav() {
@@ -410,7 +410,8 @@
     requestAnimationFrame(frame); if (!ready) return;
     var dt = now - last; last = now;
     if (dt < 200 && !document.hidden) { frames++; slow += dt; if (frames === 50) { if (slow / frames > 34 && quality > 0.5) { quality *= 0.75; layout(); } frames = slow = 0; } }
-    if (pos !== to) { var k = Math.min(1, (now - t0) / dur); pos = from + (to - from) * (k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2); if (k === 1) { pos = to; restAt = now; } dirty = true; }
+    if (pos !== to) { if (t0 < 0) t0 = now; var k = Math.max(0, Math.min(1, (now - t0) / dur)); // the clock starts on the first drawn frame, so a slow phone never jumps
+      pos = from + (to - from) * (k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2); if (k === 1) { pos = to; restAt = now; } dirty = true; }
     else if (auto && to < N - 1 && now - restAt > 9000 && !document.hidden) go(to + 1);
     if (dirty) showCards();
     if (dirty || !calm) draw(Math.max(0, Math.min(N - 1, pos + drag)), calm ? 0 : now / 1000);
