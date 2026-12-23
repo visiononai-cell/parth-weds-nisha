@@ -1,6 +1,8 @@
+Mogra: Copyright (c) 2015, Lipi Raval
+Berkshire Swash: Copyright (c) 2012, Brian J. Bonislawsky DBA Astigmatic, with Reserved Font Name "Berkshire Swash"
+Philosopher: Copyright 2011 The Philosopher Project Authors
 Rasa: Copyright 2015 The Yrsa-Rasa Project Authors (https://github.com/rosettatype/yrsa-rasa/)
-Mukta Vaani: Copyright (c) 2016, Ek Type. All rights reserved.
-Both fonts are used under the licence below.
+All fonts are used under the licence below.
 
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.

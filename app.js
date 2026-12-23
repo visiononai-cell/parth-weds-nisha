@@ -30,7 +30,7 @@
       reply: 'WhatsApp પર જવાબ આપો', call: 'ફોન:', noPhone: 'ફોન નંબર હજી ઉમેર્યો નથી',
       wa: 'જય શ્રી કૃષ્ણ 🙏\nઅમે લગ્નમાં જરૂર આવીશું.', from: 'નિમંત્રક',
       hint: 'આગળ જોવા ઉપર સરકાવો', next: 'આગળ', back: 'પાછળ', soundOn: 'સંગીત ચાલુ કરો', soundOff: 'સંગીત બંધ કરો',
-      other: 'English', otherLabel: 'Read in English', otherTip: 'Prefer English?', tryName: 'મહેમાનનું નામ', show: 'બતાવો', title: 'લગ્ન આમંત્રણ'
+      otherTip: 'Prefer English?', tryName: 'મહેમાનનું નામ', show: 'બતાવો', title: 'લગ્ન આમંત્રણ'
     },
     en: {
       ganesh: '॥ Shree Ganeshay Namah ॥', loadTo: 'An invitation for you', open: 'Open the invitation', weds: 'weds',
@@ -45,10 +45,11 @@
       reply: 'Reply on WhatsApp', call: 'Call', noPhone: 'The phone number is not added yet',
       wa: 'Jai Shree Krishna 🙏\nWe will be there for the wedding.', from: 'Invited by',
       hint: 'Swipe up to move ahead', next: 'Next', back: 'Back', soundOn: 'Turn music on', soundOff: 'Turn music off',
-      other: 'ગુજરાતી', otherLabel: 'ગુજરાતીમાં વાંચો', otherTip: 'ગુજરાતીમાં વાંચવું છે?', tryName: 'Guest name', show: 'Show', title: 'Wedding invitation'
+      otherTip: 'ગુજરાતીમાં વાંચવું છે?', tryName: 'Guest name', show: 'Show', title: 'Wedding invitation'
     }
   };
-  var lang = T[qs.get('lang')] ? qs.get('lang') : (T[W.startLanguage] ? W.startLanguage : 'gu');
+  var pick = 'lang' + location.search, kept = null; try { kept = sessionStorage.getItem(pick); } catch (e) {} // a refresh keeps the guest's own choice
+  var lang = T[kept] ? kept : T[qs.get('lang')] ? qs.get('lang') : (T[W.startLanguage] ? W.startLanguage : 'gu');
   function t(k) { return T[lang][k]; }
   function v(o) { return (o && (o[lang] || o.gu || o.en)) || ''; }
 
@@ -79,13 +80,14 @@
   function button(label, fn) { var b = el('button', 'btn', label); b.type = 'button'; b.onclick = fn; return b; }
   function link(label, href) { var a = el('a', 'btn', label); a.href = href; a.target = '_blank'; a.rel = 'noopener noreferrer'; return a; }
 
+  var langBtns = [$('to-gu'), $('to-en')];
   function build() {
     document.documentElement.lang = lang;
     var pair = v(W[couple[0]]) + ' ' + t('weds') + ' ' + v(W[couple[1]]);
     document.title = (guest ? guest + ' | ' : '') + pair;
     $('loadTo').textContent = guest ? t('loadTo') : t('dearAll');
     var ln = nameEl('p'); $('loadName').className = ln ? ln.className : 'guest'; $('loadName').textContent = guest;
-    $('tip').textContent = t('otherTip'); $('lang').textContent = t('other'); $('lang').setAttribute('aria-label', t('otherLabel'));
+    langBtns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.id === 'to-' + lang)); });
     $('next').setAttribute('aria-label', t('next')); $('back').setAttribute('aria-label', t('back'));
     $('hint').replaceChildren(el('span', '', t('hint')));
     soundLabel();
@@ -431,9 +433,11 @@
   });
   $('next').onclick = function () { go(to + 1, true); }; $('back').onclick = function () { go(to - 1, true); };
   addEventListener('resize', function () { layout(); });
-  $('lang').onclick = $('tip').onclick = function () { nudge(false); nudged = true; lang = lang === 'gu' ? 'en' : 'gu'; build(); paintNav(); showCards(); };
+  // each side of the switch names its own language, so a second tap never flips it back
+  function setLang(l) { nudged = true; nudge(false); if (l === lang) return; lang = l; try { sessionStorage.setItem(pick, l); } catch (e) {} build(); paintNav(); showCards(); }
+  $('to-gu').onclick = function () { setLang('gu'); }; $('to-en').onclick = function () { setLang('en'); };
   var nudged = false;
-  function nudge(on) { if (on && nudged) return; document.body.classList.toggle('nudge', on); if (on) { nudged = true; setTimeout(function () { nudge(false); }, 6500); } }
+  function nudge(on) { if (on && nudged) return; document.body.classList.toggle('nudge', on); if (on) { var o = lang === 'gu' ? 'en' : 'gu'; $('tip').textContent = t('otherTip'); $('tip').onclick = function () { setLang(o); }; nudged = true; setTimeout(function () { nudge(false); }, 6500); } }
 
   /* ---------- music ---------- */
   var au = $('music'), want = false; au.volume = 0.55;
@@ -464,7 +468,7 @@
     });
   }
   function show(id) { return one(id).then(function () { $('bar').style.width = Math.round(++done / now0.length * 100) + '%'; }); }
-  var fonts = document.fonts && document.fonts.load ? Promise.all(['Rasa', '700 20px "Mukta Vaani"'].map(function (x, i) { return document.fonts.load(i ? x : '20px Rasa', 'અA'); })).catch(function () {}) : null;
+  var fonts = document.fonts && document.fonts.load ? Promise.all(['20px Shaadi', '20px Vivah'].map(function (x) { return document.fonts.load(x, 'અA'); })).catch(function () {}) : null;
   var start = function () { if (ready) return; ready = true; last = performance.now(); layout(true); showCards(); document.body.classList.remove('loading'); $('loader').classList.add('done'); setTimeout(function () { $('loader').style.display = 'none'; }, 800); setTimeout(function () { nudge(true); }, 3500); };
   Promise.all(now0.map(show).concat(fonts)).then(function () { later.forEach(one); setTimeout(start, 500); }); // the later scenes load while the first ones play
   setTimeout(start, 20000); // very slow line: begin with whatever has arrived
