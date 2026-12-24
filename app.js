@@ -186,8 +186,8 @@
   var DAIS = function (wd, z) { return ['dais', 0, 0, z || 0.02, 0, { w: wd, a: 0.42 }]; };
   var ISLE = function (x, X, z, wd) { return ['isle', x, X, z + 0.02, 0, { w: wd, a: 0.42 }]; };
   // second drawings of the same person: a dance step, and closed eyes for a blink
-  var STEP = { garbaW1: 1, garbaW2: 1, garbaM1: 1, garbaM2: 1 }, BLINK = { groom: 1, bride: 1, groom_mala: 1, bride_mala: 1, groom_haldi: 1, bride_mehndi: 1 };
-  var FOOT = { garbaW1: 0.026, garbaW2: 0.026, garbaM1: 0.026, garbaM2: 0.026, car: 0.02 };
+  var STEP = { garbaW1: 1, garbaW2: 1, garbaW3: 1, garbaM1: 1, garbaM2: 1, garbaM3: 1 }, BLINK = { groom: 1, bride: 1, groom_mala: 1, bride_mala: 1, groom_haldi: 1, bride_mehndi: 1 };
+  var FOOT = { garbaW1: 0.026, garbaW2: 0.026, garbaW3: 0.026, garbaM1: 0.026, garbaM2: 0.026, garbaM3: 0.026, car: 0.02 };
   var ART = {
     hero: [['pavilion', 0, 0, 2.6, 4.6], DAIS([4.6, 6.4], 2.6), ISLE(-3.4, -6.6, 4.2, 5), ISLE(3.4, 6.6, 4.2, 5), ['mango', -3.3, -6.6, 4.2, 5.6], ['blossom', 3.3, 6.6, 4.2, 5.6],
       ['peacock', -1.75, -3.3, 1.4, 2.1, { f: 1 }], ['float', 1.5, 3.2, 0.6, 0.62], ['float', -1.2, -4.6, -0.8, 0.55], ['lotus', 1.9, 6.0, -2.4, 1.7], ['lotus', -1.7, -5.2, -2.6, 1.5, { f: 1 }]],
@@ -208,9 +208,10 @@
     ganesh: [DAIS([4.8, 7.4]), ['ganesh', 0, 0, 0.1, 4], ['banana', -1.75, -3.4, 0.9, 4.6], ['banana', 1.75, 3.4, 0.9, 4.6, { f: 1 }], ['kalash', -1.55, -2.5, -0.3, 1.15], ['kalash', 1.55, 2.5, -0.3, 1.15]],
     mandap: [DAIS([4.8, 7], 1.4), ['pavilion', 0, 0, 1.6, 5], ['swag', 0, 0, 0.8, 1.4, { up: 1.02 }], ['kalash', 0, 0, 1, 1.5], ['banana', -1.7, -2.6, 1.8, 4.4], ['banana', 1.7, 2.6, 1.8, 4.4, { f: 1 }], ISLE(-1.6, -4.4, -0.2, 2.6), ISLE(1.6, 4.4, -0.2, 2.6),
       ['cow', -1.35, -4.4, -0.2, 2.2], ['cow', 1.35, 4.4, -0.2, 2.2, { f: 1 }], ['diya', -0.4, -1.2, 0.5, 0.32], ['diya', 0.4, 1.2, 0.5, 0.32], ISLE(4.6, 7.4, 5, 4.6), ['mango', 4.6, 7.4, 5, 4.8], ISLE(-4.6, -7.4, 5, 4.6), ['blossom', -4.6, -7.4, 5, 5]],
-    garba: [DAIS([5.2, 9], 0.6), ['truss', 0, 0, 3.2, 4.6], ['~garbaW1', 0, 1, 0.6, 3.3], ['~garbaM1', 1, 0, 0.6, 3.4], ['~garbaW2', 2, 0, 0.6, 3.3], ['~garbaM2', 3, 0, 0.6, 3.4], ['~garbaW1', 4, 0, 0.6, 3.3], ['~garbaW2', 5, 0, 0.6, 3.3],
+    garba: [DAIS([5.2, 9], 0.6), ['truss', 0, 0, 3.2, 4.6], ['garbaW1', -0.78, -1.25, 0, 2.75, { side: 0.14 }], ['garbaM1', 0.78, 1.25, 0, 2.85, { side: 0.14 }],
+      ['dais', 0, 0, 1.5, 0, { w: [5.6, 9.4], up: 1.12 }], ['garbaM3', -1.92, -3.5, 1.2, 2.55, { side: 0.1, up: 1.3 }], ['garbaW2', -0.66, -1.2, 1.3, 2.5, { side: -0.1, up: 1.3 }], ['garbaM2', 0.66, 1.2, 1.3, 2.55, { side: 0.1, up: 1.3 }], ['garbaW3', 1.92, 3.5, 1.2, 2.5, { side: -0.1, up: 1.3 }],
       ['kalash', 0, 0, 0.6, 1.1], ['lights', 0, 0, 4.4, 5.6], ISLE(-5, -8, 5, 5), ISLE(5, 8, 5, 5), ['blossom', -5, -8, 5, 5.4], ['blossom', 5, 8, 5, 5.4], ['float', -1.4, -4, -1.6, 0.5], ['float', 1.3, 4.2, -1.9, 0.46], ['float', 0, -7, -1.2, 0.5], ['float', 2.6, 7, 1, 0.6]],
-    jaan: [['lawn', 0, 0, 0.52, 0, { w: 14, a: 0.42 }], ['car', 0.1, 0.6, 0.1, 4.2, { drive: 1 }], ['truck', -1.6, -4.7, 2.7, 3.7, { drive: 0.8 }], ['garbaM1', -9, -3.6, 0.2, 3, { drive: 0.6 }], ['garbaW1', 9, 4.1, 0.5, 3, { drive: 0.6 }], ['garbaM2', 2.9, 5.9, 0.9, 3.1, { drive: 0.6 }], ['garbaW2', -9, -5.6, 0.7, 3, { drive: 0.6 }],
+    jaan: [['lawn', 0, 0, 0.52, 0, { w: 14, a: 0.42 }], ['car', 0.1, 0.6, 0.1, 4.2, { drive: 1 }], ['truck', -1.6, -4.7, 2.7, 3.7, { drive: 0.8 }], ['garbaW3', -9, -2.9, 0.2, 3, { drive: 0.6 }], ['garbaW2', 9, 3.4, 0.9, 3.1, { drive: 0.6 }], ['jayaben', -9, -6, 0.2, 2.45, { drive: 0.6 }],
       ['mango', 4, 7, 6, 5.2], ['blossom', -4.4, -8.4, 6, 5.2], ['lotus', -1.8, -6, -2.5, 1.4, { f: 1 }], ['lotus', 1.8, 6, -2.5, 1.4]],
     venue: [['lawn', 0, 0, 1.4, 0, { w: 15, a: 0.42 }], ['pavilion', 0, 0, 5.4, 4.6], ['gate', 0, 0, 1, 4.9], ['banana', -2.7, -4, 2, 4.4], ['banana', 2.7, 4, 2, 4.4, { f: 1 }], ['mango', -4.6, -7, 4, 5.4], ['mango', 4.6, 7, 4, 5.4, { f: 1 }], ['kalash', -1.1, -1.3, 0.2, 1.05], ['kalash', 1.1, 1.3, 0.2, 1.05], ['cow', -9, -5.2, 0.3, 1.8], ['peacock', 9, 5.2, 0.3, 2.1, { f: 1 }],
       ['float', -0.9, -2, -1.5, 0.42], ['float', 0.9, 2, -1.5, 0.42], ['lotus', -1.8, -5.8, -2.5, 1.4, { f: 1 }], ['lotus', 1.8, 5.8, -2.5, 1.4]],
@@ -271,7 +272,7 @@
           if (BLINK[id]) names[id + '_blink'] = 'art/' + id + '_blink.webp';
           if (id === 'car') names.wheel = 'art/wheel.webp';
         }
-        items.push({ id: id, ev: S0.evs ? qi : -1, sc: i, xp: a[1], xd: a[2], z: i * GAP + a[3], h: a[4] * (id === 'groom' || id === 'groom_mala' ? 1.1 : 1), o: o, ring: r, ph: rnd() * 6.28 });
+        items.push({ id: id, ev: S0.evs ? qi : -1, sc: i, xp: r < 0 ? a[1] : 0, xd: r < 0 ? a[2] : 0, z: i * GAP + a[3], h: a[4] * (id === 'groom' || id === 'groom_mala' ? 1.1 : 1), o: o, ring: r, ph: rnd() * 6.28 });
       });
       });
       if (i < N - 1) for (var k = 0; k < 3; k++) { // lotuses drifting between scenes
@@ -295,6 +296,14 @@
   function yellowPetal() {
     var im = IMG.petal; if (petal2 || !im) return petal2; petal2 = document.createElement('canvas'); petal2.width = im.width; petal2.height = im.height;
     var c = petal2.getContext('2d'); c.drawImage(im, 0, 0); c.globalCompositeOperation = 'source-atop'; c.fillStyle = 'rgba(255,176,22,.82)'; c.fillRect(0, 0, petal2.width, petal2.height); return petal2;
+  }
+  // the raised stage of the garba night: pleated maroon cloth, from the platform down to the floor
+  function riser(g, rx, ry, dep, y0) {
+    var a = g.createLinearGradient(-rx, 0, rx, 0); a.addColorStop(0, '#4d0d24'); a.addColorStop(0.3, '#a3213f'); a.addColorStop(0.62, '#7c1531'); a.addColorStop(1, '#3a081a');
+    var hem = function (y, up) { g.ellipse(0, y, rx, ry, 0, up ? Math.PI : 0, up ? Math.PI * 2 : Math.PI); };
+    g.beginPath(); g.moveTo(rx, y0); g.lineTo(rx, y0 + dep); hem(y0 + dep); g.lineTo(-rx, y0); hem(y0, 1); g.closePath(); g.fillStyle = a; g.fill();
+    g.lineWidth = Math.max(1, rx * 0.012); for (var k = 1; k < 26; k++) { var t = k / 26 * Math.PI, x = Math.cos(t) * rx, y = Math.sin(t) * ry; g.strokeStyle = k % 2 ? 'rgba(30,2,14,.38)' : 'rgba(255,170,150,.16)'; g.beginPath(); g.moveTo(x, y0 + y); g.lineTo(x, y0 + y + dep); g.stroke(); }
+   
   }
   // strings of small lamps, S is the size of one unit on screen
   function lamps(c, S, time) {
@@ -333,8 +342,20 @@
   }
 
   // people and things a guest can touch
-  var PERSON = /^(p\d+|groom|bride)/, HOP = 0.85, BIG = /^(mango|blossom|banana|pavilion|haveli|gate|truss|drape|swag|lights|lawn|isle|dais|kund|poufs|toran)/, seen = [], bits = [], parX = 0, parTo = 0, tagIt = null, used1 = {};
-  function label(it) { return it.o && it.o.name ? v(it.o.name) : /^groom/.test(it.id) ? v(W.groom) : /^bride/.test(it.id) ? v(W.bride) : ''; }
+  var PERSON = /^(p\d+|groom|bride|garba|jayaben)/, WHO = { garbaW1: 'bride', garbaM1: 'groom', garbaW2: 'gopi', garbaM2: 'shubham', garbaW3: 'twinkle', garbaM3: 'chirag', jayaben: 'jayaben' }, HOP = 0.85, BIG = /^(mango|blossom|banana|pavilion|haveli|gate|truss|drape|swag|lights|lawn|isle|dais|kund|poufs|toran)/, seen = [], bits = [], parX = 0, parTo = 0, tagIt = null, used1 = {};
+  function label(it) {
+    var k = WHO[it.id] || it.id, q; if (it.o && it.o.name) return v(it.o.name); if (/^groom/.test(k)) return v(W.groom); if (/^bride/.test(k)) return v(W.bride);
+    q = (W.people || []).filter(function (x) { return x.name && x.picture === 'art/' + k + '.webp'; })[0]; return q ? v(q.name) : '';
+  }
+  // people take on the light of the scene they stand in: the evening colour from above, the glow of the lamps from below
+  var MOOD = { garba: ['#f3edfb', '#ffb060', 0.5], varmala: ['#f7e6ee', '#ffb25a', 0.38], wedding: ['#fbe4d6', '#ffa548', 0.5], end: ['#e4d3ea', '#ffb25a', 0.4], couple: ['#fff0ec', '#fff', 0], haldi: ['#fff8e8', '#fff', 0], jaan: ['#fff5df', '#fff', 0], mehndi: ['#f1faf4', '#fff', 0] }, made = 0;
+  function inLight(im, art) {
+    var m = MOOD[art]; if (!m || !im) return im; var box = im.lit || (im.lit = {}); if (box[art]) return box[art]; if (made) return im; made = 1;
+    var c = el('canvas'), x, gr, H = Math.min(900, im.height), Wd = Math.round(im.width * H / im.height); c.width = Wd; c.height = H; x = c.getContext('2d'); x.drawImage(im, 0, 0, Wd, H);
+    x.globalCompositeOperation = 'multiply'; x.fillStyle = m[0]; x.fillRect(0, 0, Wd, H);
+    if (m[2]) { gr = x.createLinearGradient(0, H, 0, H * 0.12); gr.addColorStop(0, m[1]); gr.addColorStop(1, 'rgba(255,170,90,0)'); x.globalCompositeOperation = 'soft-light'; x.globalAlpha = m[2]; x.fillStyle = gr; x.fillRect(0, 0, Wd, H); x.globalAlpha = 1; }
+    x.globalCompositeOperation = 'destination-in'; x.drawImage(im, 0, 0, Wd, H); return (box[art] = c);
+  }
   function under(x, y) { // the front-most thing at this point
     for (var i = seen.length - 1; i >= 0; i--) {
       var q = seen[i]; if (q.flat || q.al < 0.5 || BIG.test(q.id)) continue;
@@ -373,12 +394,13 @@
     g.fillStyle = a; g.fillRect(0, hy, w, h - hy);
 
     // gather what is in view
+    made = 0;
     var L = [];
     for (i = 0; i < items.length; i++) {
       it = items[i]; var im = it.id === 'lights' ? glow : IMG[it.id]; if (!im) continue;
       var X = it.xp + (it.xd - it.xp) * wide, z = it.z, fx = it.o.f ? -1 : 1, rot = 0, up = it.o.up || 0, roll = 0, tall = 1, shut = null, sha = 0;
       if (it.sc === Math.floor(it.sc)) { X += it.sc % 2 ? 7.6 + 4.4 * wide : 0; } else X += sceneX(it.sc); X -= camX;
-      var dd = z - cam; if (it.ring >= 0) { var th = it.ring * 6.283 + time * 0.2, R = 1.5 + wide * 1.7; X += Math.cos(th) * R; z += Math.sin(th) * (0.95 + wide * 0.35); dd = z - cam; }
+      if (it.o.side && !calm) X += Math.sin(time * 0.95) * it.o.side; var dd = z - cam; if (it.ring >= 0) { var th = it.ring * 6.283 + time * 0.2, R = 1.5 + wide * 1.7; X += Math.cos(th) * R; z += Math.sin(th) * (0.95 + wide * 0.35); dd = z - cam; }
       if (dd < 1.3 || dd > 19) continue;
       var al = sm((19 - dd) / 5.5) * sm((dd - 1.4) / 1.7); if (it.ev >= 0) al *= sm(SCN[it.sc].f[it.ev]); if (al < 0.01) continue;
       if (it.o.drive) { var away = Math.max(-1, Math.min(1, p - it.sc)), go2 = -away * 8 * it.o.drive - (calm ? 0 : 0.28 * Math.sin(time * 0.45)); X += go2; roll = -go2; }
@@ -389,6 +411,7 @@
         tall = 1 + Math.sin(time * 1.5 + it.ph) * 0.005; rot = Math.sin(time * 0.8 + it.ph) * 0.007;
         var bk = (time + it.ph * 1.3) % 4.3 / 0.26; if (bk < 1 && IMG[it.id + '_blink']) { shut = IMG[it.id + '_blink']; sha = Math.min(1, Math.sin(bk * 3.1416) * 1.5); }
       }
+      if (PERSON.test(it.id) && it.sc === Math.floor(it.sc)) { var mo = it.ev >= 0 ? SCN[it.sc].evs[it.ev].scene : SCN[it.sc].art; im = inLight(im, mo); if (shut) shut = inLight(shut, mo); }
       var hp = it.hop ? (time - it.hop) / HOP : 9; if (hp >= 0 && hp < 1 && !calm) { up += Math.abs(Math.sin(hp * 6.283)) * (1 - hp) * (PERSON.test(it.id) ? 0.34 : 0.16); rot += Math.sin(hp * 12.566) * (1 - hp) * 0.03; }
       if (it.id === 'float') { up = Math.sin(time * 0.9 + it.ph) * 0.02; rot = Math.sin(time * 0.7 + it.ph) * 0.012; }
       if (it.id === 'parasol') rot = Math.sin(time * 0.8) * 0.02;
@@ -416,7 +439,7 @@
       it = L[i];
       if (it.id === 'lights') { g.globalAlpha = it.al; g.save(); g.translate(it.x, it.y); lamps(g, it.S, time); g.restore(); continue; }
       if (!it.flat && !it.air) { var sw = it.W * (it.id === 'gate' || it.id === 'truss' ? 0 : 0.86), sh = Math.min(it.S * 0.34, sw * 0.2); g.globalAlpha = it.al * (1 - Math.min(0.5, it.up / it.S * 3)); if (sw) g.drawImage(shade, it.x - sw / 2, it.y - sh * 0.55, sw, sh); }
-      g.globalAlpha = it.al; g.save(); g.translate(it.x, it.y - it.up); if (it.rot && it.up > it.S * 0.6) { g.translate(0, -it.H); g.rotate(it.rot); g.translate(0, it.H); } else if (it.rot) g.rotate(it.rot); g.scale(it.fx, it.tall); g.drawImage(it.im, -it.W / 2, -it.H * (it.a - it.foot), it.W, it.H); if (it.shut) { g.globalAlpha = it.al * it.sha; g.drawImage(it.shut, -it.W / 2, -it.H * (it.a - it.foot), it.W, it.H); g.globalAlpha = it.al; }
+      g.globalAlpha = it.al; g.save(); g.translate(it.x, it.y - it.up); if (it.rot && it.up > it.S * 0.6) { g.translate(0, -it.H); g.rotate(it.rot); g.translate(0, it.H); } else if (it.rot) g.rotate(it.rot); g.scale(it.fx, it.tall); if (it.id === 'dais' && it.up > it.S * 0.5) riser(g, it.W * 0.485, it.H * 0.30, it.up, -it.H * 0.03); g.drawImage(it.im, -it.W / 2, -it.H * (it.a - it.foot), it.W, it.H); if (it.shut) { g.globalAlpha = it.al * it.sha; g.drawImage(it.shut, -it.W / 2, -it.H * (it.a - it.foot), it.W, it.H); g.globalAlpha = it.al; }
       if (it.id === 'car' && IMG.wheel) for (n = 0; n < 2; n++) { var wr = it.H * 0.0868; g.save(); g.translate(((n ? 1062 : 230) / 1300 - 0.5) * it.W, (946 / 1060 - 1 + it.foot) * it.H); g.rotate(it.roll * it.S / wr); g.drawImage(IMG.wheel, -wr * 1.196, -wr * 1.196, wr * 2.392, wr * 2.392); g.restore(); }
       var fl = FL[it.id]; if (fl) for (var n = 0; n < fl.length; n++) flame(g, (fl[n][0] - 0.5) * it.W, -it.H + fl[n][1] * it.H, (it.id === 'randal' ? it.S * 0.13 : it.id === 'diya' ? it.H * 0.42 : it.id === 'float' ? it.H * 0.3 : it.S * 0.11) * fl[n][2] * (1 + it.lit * 0.9), time, it.ph, Math.min(1, night + it.lit));
       g.restore();
