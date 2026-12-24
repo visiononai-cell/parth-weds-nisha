@@ -115,7 +115,7 @@ window.WEDDING = {
   family: { gu: "લાઠીયા પરિવાર", en: "Lathiya family" },
 
   // Replies come here. Country code first, digits only, like 91 then the number. The button appears by itself
-  whatsappNumber: "",
+  whatsappNumber: "919879443685",           // Lavjibhai
 
   // One call button each
   contacts: [
