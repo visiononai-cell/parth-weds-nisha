@@ -177,7 +177,7 @@
   var toastT; function toast(m) { var n = $('toast'); n.textContent = m; n.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(function () { n.classList.remove('on'); }, 2600); }
 
   /* ---------- the painted world ---------- */
-  var cv = $('world'), g = cv.getContext('2d', { alpha: false }), rc = document.createElement('canvas'), rg = rc.getContext('2d'), wc = document.createElement('canvas'), wg = wc.getContext('2d');
+  var cv = $('world'), g = cv.getContext('2d', { alpha: false }), rc = document.createElement('canvas'), rg = rc.getContext('2d'), wc = document.createElement('canvas'), wg = wc.getContext('2d'), bc = document.createElement('canvas'), bg = bc.getContext('2d'), bc2 = document.createElement('canvas'), bd = bc2.getContext('2d');
   var IMG = {}, w = 1, h = 1, res = 1, wide = 0, side = false, calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var GAP = 14, EYE = 6, HOR = 0.6;
   // [picture, x on phone, x on desktop, depth, height, options]
@@ -206,18 +206,18 @@
     mehndi: [DAIS([4.8, 7]), ['drape_g', 0, 0, 1.1, 4.35], ['poufs', 0, 0, 0.65, 0.92], ['bride_mehndi', 0, 0, -0.05, 2.95], ['mehndi', 0, 0, -0.8, 0.4], ['peacock', -1.95, -3.4, 0.4, 2.2], ['peacock', 1.95, 3.4, 0.4, 2.2, { f: 1 }],
       ISLE(-4.2, -7, 4, 5), ISLE(4.2, 7, 4, 5), ['blossom', -4, -7, 4, 5.4], ['blossom', 4, 7, 4, 5.4, { f: 1 }], ['float', -1.4, -4, -1.8, 0.4], ['float', 1.4, 4, -1.8, 0.4]],
     ganesh: [DAIS([4.8, 7.4]), ['ganesh', 0, 0, 0.1, 4], ['banana', -1.75, -3.4, 0.9, 4.6], ['banana', 1.75, 3.4, 0.9, 4.6, { f: 1 }], ['kalash', -1.55, -2.5, -0.3, 1.15], ['kalash', 1.55, 2.5, -0.3, 1.15]],
-    mandap: [DAIS([4.8, 7], 1.4), ['pavilion', 0, 0, 1.6, 5], ['swag', 0, 0, 0.8, 1.4, { up: 1.02 }], ['kalash', 0, 0, 1, 1.5], ['banana', -1.7, -2.6, 1.8, 4.4], ['banana', 1.7, 2.6, 1.8, 4.4, { f: 1 }], ISLE(-1.6, -4.4, -0.2, 2.6), ISLE(1.6, 4.4, -0.2, 2.6),
-      ['cow', -1.35, -4.4, -0.2, 2.2], ['cow', 1.35, 4.4, -0.2, 2.2, { f: 1 }], ['diya', -0.4, -1.2, 0.5, 0.32], ['diya', 0.4, 1.2, 0.5, 0.32], ISLE(4.6, 7.4, 5, 4.6), ['mango', 4.6, 7.4, 5, 4.8], ISLE(-4.6, -7.4, 5, 4.6), ['blossom', -4.6, -7.4, 5, 5]],
-    garba: [DAIS([5.2, 9], 0.6), ['truss', 0, 0, 3.2, 4.6], ['garbaW1', -0.78, -1.25, 0, 2.75, { side: 0.14 }], ['garbaM1', 0.78, 1.25, 0, 2.85, { side: 0.14 }],
+    mandap: [DAIS([4.8, 7], 1.4), ['pavilion', 0, 0, 1.6, 5], ['swag', 0, 0, 0.8, 1.4, { up: 1.02 }], ['kalash', 0, 0, 1, 1.5], ['banana', -1.7, -2.6, 1.8, 4.4], ['banana', 1.7, 2.6, 1.8, 4.4, { f: 1 }], ISLE(-1.7, -4.4, 0.3, 2.6), ISLE(1.7, 4.4, 0.3, 2.6),
+      ['cow', -1.42, -4.4, 0.3, 1.75], ['cow', 1.42, 4.4, 0.3, 1.75, { f: 1 }], ['diya', -0.4, -1.2, 0.5, 0.32], ['diya', 0.4, 1.2, 0.5, 0.32], ISLE(4.6, 7.4, 5, 4.6), ['mango', 4.6, 7.4, 5, 4.8], ISLE(-4.6, -7.4, 5, 4.6), ['blossom', -4.6, -7.4, 5, 5]],
+    garba: [DAIS([5.2, 9], 0.6), ['truss', 0, 0, 3.2, 4.6], ['garbaW1', -0.46, -1.15, 0, 2.7, { side: 0.08 }], ['garbaM1', 0.94, 1.25, 0, 2.8, { side: 0.08 }],
       ['dais', 0, 0, 1.5, 0, { w: [5.6, 9.4], up: 1.12 }], ['garbaM3', -1.92, -3.5, 1.2, 2.55, { side: 0.1, up: 1.3 }], ['garbaW2', -0.66, -1.2, 1.3, 2.5, { side: -0.1, up: 1.3 }], ['garbaM2', 0.66, 1.2, 1.3, 2.55, { side: 0.1, up: 1.3 }], ['garbaW3', 1.92, 3.5, 1.2, 2.5, { side: -0.1, up: 1.3 }],
-      ['kalash', 0, 0, 0.6, 1.1], ['lights', 0, 0, 4.4, 5.6], ISLE(-5, -8, 5, 5), ISLE(5, 8, 5, 5), ['blossom', -5, -8, 5, 5.4], ['blossom', 5, 8, 5, 5.4], ['float', -1.4, -4, -1.6, 0.5], ['float', 1.3, 4.2, -1.9, 0.46], ['float', 0, -7, -1.2, 0.5], ['float', 2.6, 7, 1, 0.6]],
-    jaan: [['lawn', 0, 0, 0.52, 0, { w: 14, a: 0.42 }], ['car', 0.1, 0.6, 0.1, 4.2, { drive: 1 }], ['truck', -1.6, -4.7, 2.7, 3.7, { drive: 0.8 }], ['garbaW3', -9, -2.9, 0.2, 3, { drive: 0.6 }], ['garbaW2', 9, 3.4, 0.9, 3.1, { drive: 0.6 }], ['jayaben', -9, -5.55, -0.15, 2.45, { drive: 0.6 }],
+      ['lights', 0, 0, 4.4, 5.9], ISLE(-5, -8, 5, 5), ISLE(5, 8, 5, 5), ['blossom', -5, -8, 5, 5.4], ['blossom', 5, 8, 5, 5.4], ['float', -1.35, -4.6, -1.9, 0.4], ['float', 1.35, 4.8, -1.9, 0.4], ['float', 9, -7, -0.6, 0.5], ['float', 9, 7, 0.6, 0.55]],
+    jaan: [['lawn', 0, 0, 0.52, 0, { w: 14, a: 0.42 }], ['car', 0, 0.6, 0.4, 3.7, { drive: 1 }], ['truck', -1.6, -4.7, 2.7, 3.7, { drive: 0.8 }], ['garbaW3', -9, -2.9, 0.2, 3, { drive: 0.6 }], ['garbaW2', 9, 3.4, 0.9, 3.1, { drive: 0.6 }], ['jayaben', -9, -5.55, -0.15, 2.45, { drive: 0.6 }],
       ['mango', 4, 7, 6, 5.2], ['blossom', -4.4, -8.4, 6, 5.2], ['lotus', -1.8, -6, -2.5, 1.4, { f: 1 }], ['lotus', 1.8, 6, -2.5, 1.4]],
     venue: [['lawn', 0, 0, 1.4, 0, { w: 15, a: 0.42 }], ['pavilion', 0, 0, 5.4, 4.6], ['gate', 0, 0, 1, 4.9], ['banana', -2.7, -4, 2, 4.4], ['banana', 2.7, 4, 2, 4.4, { f: 1 }], ['mango', -4.6, -7, 4, 5.4], ['mango', 4.6, 7, 4, 5.4, { f: 1 }], ['kalash', -1.1, -1.3, 0.2, 1.05], ['kalash', 1.1, 1.3, 0.2, 1.05], ['cow', -9, -5.2, 0.3, 1.8], ['peacock', 9, 5.2, 0.3, 2.1, { f: 1 }],
       ['float', -0.9, -2, -1.5, 0.42], ['float', 0.9, 2, -1.5, 0.42], ['lotus', -1.8, -5.8, -2.5, 1.4, { f: 1 }], ['lotus', 1.8, 5.8, -2.5, 1.4]],
-    varmala: [DAIS([4.8, 7]), ['gate', 0, 0, 1.5, 5.1], ['@0+', -0.72, -0.85, 0, 2.85], ['@1+', 0.72, 0.85, 0, 2.75], ['parasol', 0, 0, 0.3, 1.45, { up: 3 }], ['lights', 0, 0, 3.6, 5.4], ['kalash', -1.8, -2.8, -0.1, 1.05], ['kalash', 1.8, 2.8, -0.1, 1.05],
+    varmala: [DAIS([4.8, 7]), ['gate', 0, 0, 1.5, 4.35], ['@0+', -0.72, -0.85, 0, 2.6], ['@1+', 0.72, 0.85, 0, 2.55], ['lights', 0, 0, 3.6, 5], ['kalash', -1.86, -2.8, 0.1, 0.9], ['kalash', 1.86, 2.8, 0.1, 0.9],
       ISLE(-4.2, -6.8, 4, 5), ISLE(4.2, 6.8, 4, 5), ['blossom', -4.2, -6.8, 4, 5.4], ['blossom', 4.2, 6.8, 4, 5.4, { f: 1 }], ['float', -1.3, -3.8, -1.7, 0.44], ['float', 1.3, 3.8, -1.7, 0.44], ['float', -2.6, -6.4, 0.4, 0.55], ['float', 2.6, 6.4, 0.4, 0.55]],
-    wedding: [['pavilion', 0, 0, 1.9, 5.5], ['swag', 0, 0, 1.2, 1.5, { up: 1.12 }], DAIS([4.8, 7.2]), ['@0+', -0.95, -1.2, 0.3, 2.8], ['@1+', 0.95, 1.2, 0.3, 2.8], ['kund', 0, 0, -0.3, 0.62], ['kalash', -1.85, -2.9, 0, 1.1], ['kalash', 1.85, 2.9, 0, 1.1],
+    wedding: [['pavilion', 0, 0, 1.9, 4.75], ['swag', 0, 0, 1.2, 1.3, { up: 0.97 }], DAIS([4.8, 7.2]), ['@0+', -0.98, -1.2, 0.3, 2.6], ['@1+', 0.98, 1.2, 0.3, 2.6], ['kund', 0, 0, -0.3, 0.6], ['kalash', -1.86, -2.9, 0.1, 0.9], ['kalash', 1.86, 2.9, 0.1, 0.9],
       ISLE(-4.4, -7, 4.4, 5), ISLE(4.4, 7, 4.4, 5), ['banana', -4, -6.6, 4.4, 5], ['banana', 4, 6.6, 4.4, 5, { f: 1 }], ['float', -1.2, -4, -1.7, 0.45], ['float', 1.2, 4, -1.7, 0.45], ['float', -2.6, -6.6, 0.6, 0.6], ['float', 2.6, 6.6, 0.6, 0.6]],
     guest: [DAIS([3, 3.6]), ['diya', 0, 0, 0, 1.15], ['float', -1.4, -2.6, 0.9, 0.7], ['float', 1.5, 2.8, 1.3, 0.75], ['float', -2.4, -5, 2.6, 0.7], ['float', 2.6, 5.4, 3, 0.7], ['float', -0.8, -4, -1.6, 0.42], ['float', 1.1, 4.4, -1.8, 0.42], ['float', 0.4, -1, 5, 0.7], ['pavilion', 0, 0, 8.6, 5.5]],
     end: [['pavilion', 0, 0, 3.4, 4.6], DAIS([4.6, 6.4], 3.4), ['@0', -0.5, -0.6, 3, 2], ['@1', 0.5, 0.6, 3, 2], ISLE(-3.6, -6.4, 4.4, 5), ISLE(3.6, 6.4, 4.4, 5), ['mango', -3.6, -6.4, 4.4, 5.4], ['blossom', 3.6, 6.4, 4.4, 5.4],
@@ -225,11 +225,11 @@
   };
   // sky top, middle, horizon; night strength
   var SKY = {
-    hero: ['#f9bd84', '#ffdfb4', '#fff3da', 0], bless: ['#f9b055', '#fdd48a', '#fff3cf', 0], randal: ['#f7a59a', '#fdd0b4', '#fff1d8', 0], haldi: ['#8fc9ec', '#c9e6f4', '#fff6dc', 0], mehndi: ['#8fd3c6', '#c9ebdb', '#fdf4da', 0], varmala: ['#2c1250', '#8a2f6e', '#f59a86', 0.6], couple: ['#f6a5b0', '#fccac2', '#ffeedb', 0],
-    family: ['#a9d3a0', '#dcebc0', '#fff6dc', 0],
-    ganesh: ['#f9b055', '#fdd48a', '#fff3cf', 0], mandap: ['#93c7ec', '#c8e4f5', '#fff4df', 0], garba: ['#190d40', '#47217a', '#b85c9c', 1],
-    jaan: ['#f7c044', '#ffdd85', '#fff5d2', 0], venue: ['#f79f87', '#fcc7ae', '#ffecd8', 0], wedding: ['#36091c', '#7d1a34', '#e08a50', 0.8],
-    guest: ['#0d1238', '#28357e', '#8878c4', 1], end: ['#2f1a5a', '#7c3f86', '#f0a285', 0.6]
+    hero: ['#eab3c6', '#ffd2b4', '#fff3da', 0], bless: ['#efb2bd', '#ffd3ab', '#fff4d8', 0], randal: ['#eaa9c4', '#ffcdbd', '#fff4e0', 0], haldi: ['#fbc58d', '#ffe2ae', '#fffbe8', 0], mehndi: ['#a6d8d2', '#d9ede2', '#fff7e6', 0], varmala: ['#33205f', '#8b4a94', '#f8b3a2', 0.6], couple: ['#d3b1e6', '#f9c3d6', '#fff0e2', 0],
+    family: ['#b3c4f0', '#efd0e6', '#fff4e0', 0],
+    ganesh: ['#efb2bd', '#ffd3ab', '#fff4d8', 0], mandap: ['#a8c4f2', '#dbdaf6', '#fff2e4', 0], garba: ['#1c1350', '#50308e', '#cf86b8', 1],
+    jaan: ['#f0a0a0', '#ffcf9f', '#fff4d6', 0], venue: ['#eaa9c4', '#ffcdbd', '#fff4e0', 0], wedding: ['#3b1a48', '#95405f', '#f7b886', 0.7],
+    guest: ['#0d1238', '#28357e', '#8878c4', 1], end: ['#2b2463', '#8060aa', '#f8c0aa', 0.6]
   };
   var ORDER = couple.map(function (x) { return x; });
   function skyOf(i) { // the sky of a page, blended while its function changes
@@ -237,7 +237,7 @@
     var n = 0, o = null; s.evs.forEach(function (e, q) { var f = s.f[q]; if (f <= 0) return; var K = SKY[e.scene] || SKY.bless; n += f; o = o ? [0, 1, 2].map(function (j) { return mix(o[j], K[j], f / n); }).concat(o[3] + (K[3] - o[3]) * f / n) : K; }); return o || SKY.bless;
   }
   var DROP = { haldi: 1, jaan: 1, mandap: 1 }; // scenes where marigold petals fall instead of rose
-  var SPOT = { family: [[0, 0, 0, 2.6], [-0.95, -1.3, 0.2, 2.6], [0.95, 1.3, 0.2, 2.6], [-1.7, -2.5, 0.5, 2.5], [1.7, 2.5, 0.5, 2.5], [-9, -3.7, 0.7, 2.4], [9, 3.7, 0.7, 2.4]], haldi: [[-1.95, -3.7, -0.1, 2.4], [1.95, 3.7, -0.1, 2.4], [-3, -5.6, 0.7, 2.4], [3, 5.6, 0.7, 2.4]], mehndi: [[-1.85, -4.7, -0.1, 2.4], [1.85, 4.7, -0.1, 2.4]], couple: [[-2.05, -4.6, -0.2, 2.3], [2.05, 4.6, -0.2, 2.3], [-3.2, -5.9, 0.6, 2.3], [3.2, 5.9, 0.6, 2.3]], garba: [], jaan: [[-1.4, -2.9, -0.5, 2.2], [1.5, 2.9, -0.5, 2.2], [-2.6, -5.2, 0, 2.3], [2.7, 5.2, 0, 2.3]] };
+  var SPOT = { family: [[0, 0, 0, 2.6], [-0.95, -1.3, 0.2, 2.6], [0.95, 1.3, 0.2, 2.6], [-1.7, -2.5, 0.5, 2.5], [1.7, 2.5, 0.5, 2.5], [-9, -3.7, 0.7, 2.4], [9, 3.7, 0.7, 2.4]], haldi: [[-1.95, -3.7, -0.1, 2.4], [1.95, 3.7, -0.1, 2.4], [-3, -5.6, 0.7, 2.4], [3, 5.6, 0.7, 2.4]], mehndi: [[-1.85, -4.7, -0.1, 2.4], [1.85, 4.7, -0.1, 2.4]], couple: [[-2.05, -4.6, -0.2, 2.3], [2.05, 4.6, -0.2, 2.3], [-3.2, -5.9, 0.6, 2.3], [3.2, 5.9, 0.6, 2.3]], garba: [], jaan: [[-1.62, -2.9, -0.35, 2.05], [1.62, 2.9, -0.35, 2.05], [-2.6, -5.2, 0, 2.3], [2.7, 5.2, 0, 2.3]] };
 
   var hex = function (s) { return [1, 3, 5].map(function (i) { return parseInt(s.substr(i, 2), 16); }); };
   Object.keys(SKY).forEach(function (k) { for (var i = 0; i < 3; i++) SKY[k][i] = hex(SKY[k][i]); });
@@ -279,7 +279,7 @@
         var sg = k % 2 ? 1 : -1; items.push({ id: 'float', ev: -1, sc: i + (k + 1) / 4, xp: sg * (0.9 + rnd()), xd: sg * (2 + rnd() * 4), z: i * GAP + 7.4 + k * 1.2, h: 0.55, o: {}, ring: -1, ph: rnd() * 6.28 });
       }
     });
-    names.petal = 'art/petal.webp'; names.toran = 'art/toran.webp'; names.lotus = 'art/lotus.webp'; need.petal = need.toran = 1; first = need;
+    names.toran = 'art/toran.webp'; names.lotus = 'art/lotus.webp'; need.toran = 1; first = need;
   }
 
   var stars = [], petals = [], hills = [];
@@ -292,11 +292,30 @@
 
   var shade = document.createElement('canvas'); shade.width = shade.height = 64;
   (function () { var c = shade.getContext('2d'), a = c.createRadialGradient(32, 32, 0, 32, 32, 32); a.addColorStop(0, 'rgba(50,16,30,.55)'); a.addColorStop(0.6, 'rgba(50,16,30,.28)'); a.addColorStop(1, 'rgba(50,16,30,0)'); c.fillStyle = a; c.fillRect(0, 0, 64, 64); })();
-  var petal2 = null;
-  function yellowPetal() {
-    var im = IMG.petal; if (petal2 || !im) return petal2; petal2 = document.createElement('canvas'); petal2.width = im.width; petal2.height = im.height;
-    var c = petal2.getContext('2d'); c.drawImage(im, 0, 0); c.globalCompositeOperation = 'source-atop'; c.fillStyle = 'rgba(255,176,22,.82)'; c.fillRect(0, 0, petal2.width, petal2.height); return petal2;
-  }
+  /* the dream: clouds, mist, light and petals, each painted once and reused */
+  function pic(W1, H1, f) { var c = document.createElement('canvas'); c.width = W1; c.height = H1; f(c.getContext('2d'), W1, H1); return c; }
+  function puff(c, x, y, r, col, al) { var a = c.createRadialGradient(x, y, 0, x, y, r); a.addColorStop(0, 'rgba(' + col + ',' + al + ')'); a.addColorStop(0.45, 'rgba(' + col + ',' + al * 0.55 + ')'); a.addColorStop(1, 'rgba(' + col + ',0)'); c.fillStyle = a; c.fillRect(x - r, y - r, r * 2, r * 2); }
+  function cloudPic(n) { return pic(420, 170, function (c, W1, H1) {
+    for (var k = 0; k < n; k++) { var u = rnd(), x = 70 + u * (W1 - 140), top = Math.sin(u * 3.14), r = 24 + top * 34 * (0.6 + rnd() * 0.6); puff(c, x, H1 * 0.66 - top * 38 * rnd(), r, '255,255,255', 0.34); }
+    for (k = 0; k < 9; k++) puff(c, 80 + k * 32, H1 * 0.7, 36, '255,236,240', 0.22);
+  }); }
+  var CLOUD = [cloudPic(34), cloudPic(26), cloudPic(42)], MIST = pic(256, 64, function (c) { c.scale(1, 0.25); puff(c, 128, 128, 128, '255,255,255', 0.95); });
+  var DOT = pic(64, 64, function (c) { puff(c, 32, 32, 32, '255,250,232', 1); }), ORB = pic(64, 64, function (c) { var a = c.createRadialGradient(32, 32, 0, 32, 32, 31); a.addColorStop(0, 'rgba(255,248,230,.5)'); a.addColorStop(0.72, 'rgba(255,244,222,.62)'); a.addColorStop(0.9, 'rgba(255,240,214,.3)'); a.addColorStop(1, 'rgba(255,240,214,0)'); c.fillStyle = a; c.fillRect(0, 0, 64, 64); });
+  var RAYS = pic(512, 512, function (c) {
+    c.translate(256, 256); for (var k = 0; k < 9; k++) { c.save(); c.rotate(k / 9 * 6.283 + rnd() * 0.3); var wd = 0.1 + rnd() * 0.12, a = c.createLinearGradient(0, 0, 250, 0); a.addColorStop(0, 'rgba(255,248,222,.7)'); a.addColorStop(0.5, 'rgba(255,248,222,.3)'); a.addColorStop(1, 'rgba(255,248,222,0)'); c.fillStyle = a; for (var q = 1; q <= 14; q++) { c.globalAlpha = 0.05; c.beginPath(); c.moveTo(0, 0); c.lineTo(250, -250 * wd * q / 14); c.lineTo(250, 250 * wd * q / 14); c.fill(); } c.restore(); }
+  });
+  function petalPic(a0, a1, a2) { return pic(48, 60, function (c) {
+    var a = c.createRadialGradient(24, 46, 2, 24, 30, 32); a.addColorStop(0, a2); a.addColorStop(0.45, a0); a.addColorStop(1, a1); c.fillStyle = a;
+    c.beginPath(); c.moveTo(24, 57); c.bezierCurveTo(2, 42, 3, 12, 20, 4); c.quadraticCurveTo(24, 9, 28, 4); c.bezierCurveTo(45, 12, 46, 42, 24, 57); c.fill();
+  }); }
+  var ROSE = petalPic('#f7a3bd', '#fbc9d6', '#ee7fa2'), GOLD = petalPic('#ffc65c', '#ffe09a', '#f7a42f');
+  var ROSE2 = blurOf(ROSE, 15), GOLD2 = blurOf(GOLD, 15), clouds = [], motes = [], beat = false, lite = false; // lite: a slow phone gives up the extra glow first, and only then the sharpness
+  function blurOf(im, H1) { return pic(Math.max(1, Math.round(im.width * H1 / im.height)) + 4, H1 + 4, function (c, W1, h1) { c.imageSmoothingQuality = 'high'; c.drawImage(im, 2, 2, W1 - 4, h1 - 4); }); }
+  for (i = 0; i < 9; i++) clouds.push([rnd() * 1.6, 0.03 + rnd() * 0.4, 0.55 + rnd() * 0.75, i % 3, 0.35 + rnd() * 0.65]);
+  for (i = 0; i < 26; i++) motes.push([rnd(), rnd(), rnd(), rnd() * 6.28, 0.4 + rnd()]);
+  // far trees and palaces melt a little, so the family in front stands out
+  var FAR = /^(mango|blossom|banana|pavilion|haveli|truss|gate)$/;
+  function soft(im) { if (!im.soft) { if (made) return null; made = 1; im.soft = blurOf(im, 150); } return im.soft; }
   // the raised stage of the garba night: pleated maroon cloth, from the platform down to the floor
   function riser(g, rx, ry, dep, y0) {
     var a = g.createLinearGradient(-rx, 0, rx, 0); a.addColorStop(0, '#4d0d24'); a.addColorStop(0.3, '#a3213f'); a.addColorStop(0.62, '#7c1531'); a.addColorStop(1, '#3a081a');
@@ -327,6 +346,7 @@
     w = W0; h = H0; res = d;
     cv.width = Math.round(w * d); cv.height = Math.round(h * d);
     rc.width = wc.width = Math.round(w * d / 2); rc.height = wc.height = Math.round(h * d / 2);
+    bc.width = Math.max(2, Math.round(w / 4)); bc.height = Math.max(2, Math.round(h / 4)); bc2.width = Math.max(2, Math.round(w / 9)); bc2.height = Math.max(2, Math.round(h / 9));
     side = h <= 520 && w / h >= 1.3;
     wide = sm(((side ? w * 0.46 : w) / h - 0.62) / 0.75);
     dirty = true;
@@ -362,7 +382,7 @@
       var hw = q.W * (PERSON.test(q.id) ? 0.36 : 0.45); if (Math.abs(x - q.x) < hw && y > q.y - q.up - q.H * 0.98 && y < q.y - q.up + 4) return q;
     } return null;
   }
-  function shower(x, y, n) { var now = performance.now() / 1000; if (calm) return; for (var i = 0; i < n; i++) { var a = Math.random() * 6.283, s = 0.25 + Math.random() * 0.55; bits.push([x, y, Math.cos(a) * s * 0.8, Math.sin(a) * s - 0.55, Math.random() * 6.28, now, 0.7 + Math.random() * 0.8, i % 2]); } if (bits.length > 160) bits.splice(0, bits.length - 160); }
+  function shower(x, y, n) { var now = performance.now() / 1000; if (calm) return; for (var i = 0; i < n; i++) { var a = Math.random() * 6.283, s = 0.25 + Math.random() * 0.55; bits.push([x, y, Math.cos(a) * s * 0.8, Math.sin(a) * s - 0.55, Math.random() * 6.28, now, 0.7 + Math.random() * 0.8, i % 3]); } if (bits.length > 160) bits.splice(0, bits.length - 160); }
   function touch(x, y) {
     var q = under(x, y), now = performance.now() / 1000, name = q ? label(q.it) : '';
     if (q) { q.it.hop = now; if (name) { used1.who = 1; tagIt = { it: q.it, till: now + 2.8 }; $('tag').textContent = name; } }
@@ -371,8 +391,9 @@
 
   function draw(p, time) {
     var i0 = Math.max(0, Math.min(N - 1, Math.floor(p))), i1 = Math.min(N - 1, i0 + 1), k = sm(p - i0);
-    var A = skyOf(i0), B = skyOf(i1), C = [mix(A[0], B[0], k), mix(A[1], B[1], k), mix(A[2], B[2], k)], night = A[3] + (B[3] - A[3]) * k;
-    var hy = h * (HOR + 0.055 * (1 - wide)), cx = side ? w * 0.74 : w / 2, U = h * 0.1 * EYE, cam = p * GAP - EYE, camX = sceneX(p) + parX, i, a, y, it;
+    var A = skyOf(i0), B = skyOf(i1), C = [mix(A[0], B[0], k), mix(A[1], B[1], k), mix(A[2], B[2], k)], night = A[3] + (B[3] - A[3]) * k, blush = 4 * k * (1 - k) * (0.18 + 0.32 * Math.abs(A[3] - B[3])); // one sky turns into the next through rose, never through grey
+    C = [mix(C[0], [214, 120, 176], blush), mix(C[1], [250, 170, 178], blush), mix(C[2], [255, 214, 192], blush)];
+    var hy = h * (HOR + 0.055 * (1 - wide)), cx = side ? w * 0.74 : w / 2, U = h * 0.1 * EYE, cam = p * GAP - EYE + (calm ? 0 : Math.sin(time * 0.23) * 0.07), camX = sceneX(p) + parX + (calm ? 0 : Math.sin(time * 0.17) * 0.045), i, a, y, it;
     g.setTransform(res, 0, 0, res, 0, 0); g.globalAlpha = 1; g.imageSmoothingQuality = 'high'; // small pictures stay clean
     var sky = g.createLinearGradient(0, 0, 0, hy); sky.addColorStop(0, rgb(C[0])); sky.addColorStop(0.55, rgb(C[1])); sky.addColorStop(1, rgb(C[2]));
     g.fillStyle = sky; g.fillRect(0, 0, w, hy + 1);
@@ -380,18 +401,24 @@
     if (night > 0.02) {
       g.fillStyle = '#fff6da'; for (i = 0; i < stars.length; i++) { a = stars[i]; g.globalAlpha = night * (0.45 + 0.45 * Math.sin(time * 1.4 + a[3])); g.beginPath(); g.arc(a[0] * w, a[1] * h, a[2], 0, 6.283); g.fill(); }
     }
-    var sx = cx + w * (side ? -0.1 : 0.27), sy = h * 0.5, sr = h * 0.055;
-    g.globalAlpha = 0.9; a = g.createRadialGradient(sx, sy, 0, sx, sy, sr * 5); a.addColorStop(0, night > 0.5 ? 'rgba(255,244,214,.55)' : 'rgba(255,250,225,.95)'); a.addColorStop(1, 'rgba(255,240,200,0)'); g.fillStyle = a; g.fillRect(sx - sr * 5, sy - sr * 5, sr * 10, sr * 10);
-    g.globalAlpha = 1; g.fillStyle = night > 0.5 ? '#fff4d2' : '#fffbe8'; g.beginPath(); g.arc(sx, sy, sr, 0, 6.283); g.fill();
-    // far hills, sliding slower than the camera
+    var rich = !lite, haze = mix(C[2], C[1], 0.3 - night * 0.3), big = Math.max(w, h * 0.62);
+    var sx = cx + w * (side ? -0.1 : 0.27), sy = h * 0.5, sr = h * 0.05;
+    a = g.createRadialGradient(sx, sy, 0, sx, sy, sr * 8); a.addColorStop(0, 'rgba(255,249,226,' + (0.95 - night * 0.35) + ')'); a.addColorStop(0.18, 'rgba(255,244,214,' + (0.5 - night * 0.2) + ')'); a.addColorStop(0.5, 'rgba(255,232,206,' + (0.16 - night * 0.03) + ')'); a.addColorStop(1, 'rgba(255,232,206,0)'); g.fillStyle = a; g.fillRect(sx - sr * 8, sy - sr * 8, sr * 16, sr * 16);
+    if (rich) { g.save(); g.translate(sx, sy); g.rotate(calm ? 0 : time * 0.012); g.globalAlpha = 0.55 - night * 0.3; a = h * 1.3; g.drawImage(RAYS, -a / 2, -a / 2, a, a); g.restore(); }
+    g.globalAlpha = 1; a = g.createRadialGradient(sx, sy, sr * 0.72, sx, sy, sr * 1.12); a.addColorStop(0, night > 0.5 ? 'rgba(255,247,224,1)' : 'rgba(255,253,240,1)'); a.addColorStop(1, 'rgba(255,248,226,0)'); g.fillStyle = a; g.fillRect(sx - sr * 1.2, sy - sr * 1.2, sr * 2.4, sr * 2.4);
+    for (i = 0; i < clouds.length; i++) { // slow clouds, the near ones slide a little faster than the far ones
+      a = clouds[i]; var cw = big * a[2], ch = cw * 0.4, ox = (((a[0] + (calm ? 0 : time * 0.0022 * a[4]) - camX * 0.012 * a[4] - p * 0.05) % 1.6) + 1.6) % 1.6; g.globalAlpha = (0.55 - night * 0.36) * (0.5 + a[4] * 0.5); g.drawImage(CLOUD[a[3]], (ox - 0.3) * (w + cw * 0.4) - cw / 2, a[1] * h, cw, ch);
+    } g.globalAlpha = 1;
+    // far hills, each one paler and lost in mist at its foot
     for (i = 0; i < 3; i++) {
-      a = hills[i]; g.fillStyle = rgb(mix(C[2], mix(C[0], [70, 40, 90], 0.45 + night * 0.2), 0.16 + i * 0.13)); g.beginPath(); g.moveTo(0, hy + 1);
-      for (var x = 0; x <= w + 12; x += 12) { var q = (x - cx) / h * 5 + p * (0.5 + i * 0.35) + camX * (0.03 + i * 0.02); g.lineTo(x, hy - h * (0.075 - i * 0.02) - h * (0.03 - i * 0.006) * (Math.sin(q * 1.1 + a[0]) + 0.6 * Math.sin(q * 2.3 + a[1]) + 0.3 * Math.sin(q * 4.9 + a[2]))); }
+      a = hills[i]; var hc = mix(C[2], mix(C[0], [120, 88, 150], 0.5 + night * 0.1), 0.2 + i * 0.13), hg = g.createLinearGradient(0, hy - h * 0.12, 0, hy); hg.addColorStop(0, rgb(hc)); hg.addColorStop(1, rgb(mix(hc, haze, 0.75))); g.fillStyle = hg; g.beginPath(); g.moveTo(0, hy + 1);
+      for (var x = 0; x <= w + 12; x += 12) { var q = (x - cx) / h * 5 + p * (0.5 + i * 0.35) + camX * (0.03 + i * 0.02); g.lineTo(x, hy - h * (0.082 - i * 0.02) - h * (0.032 - i * 0.006) * (Math.sin(q * 1.1 + a[0]) + 0.5 * Math.sin(q * 2.3 + a[1]) + 0.16 * Math.sin(q * 4.9 + a[2]))); }
       g.lineTo(w, hy + 1); g.fill();
     }
-    // water
-    a = g.createLinearGradient(0, hy, 0, h); a.addColorStop(0, rgb(mix(C[2], C[1], 0.35))); a.addColorStop(0.35, rgb(mix(C[1], C[0], 0.45))); a.addColorStop(1, rgb(mix(C[0], [60, 40, 90], 0.22 + night * 0.12)));
+    // water: the colour of the sky, with the light lying across it
+    a = g.createLinearGradient(0, hy, 0, h); a.addColorStop(0, rgb(haze)); a.addColorStop(0.3, rgb(mix(C[2], C[1], 0.75))); a.addColorStop(1, rgb(mix(C[1], C[0], 0.75 + night * 0.2)));
     g.fillStyle = a; g.fillRect(0, hy, w, h - hy);
+    g.save(); g.translate(sx, hy); g.scale(0.34, 1); a = g.createRadialGradient(0, 0, 0, 0, 0, h * 0.42); a.addColorStop(0, 'rgba(255,250,228,' + (0.75 - night * 0.3) + ')'); a.addColorStop(1, 'rgba(255,246,220,0)'); g.fillStyle = a; g.fillRect(-h * 0.45, 0, h * 0.9, h * 0.45); g.restore();
 
     // gather what is in view
     made = 0;
@@ -402,7 +429,7 @@
       if (it.sc === Math.floor(it.sc)) { X += it.sc % 2 ? 7.6 + 4.4 * wide : 0; } else X += sceneX(it.sc); X -= camX;
       if (it.o.side && !calm) X += Math.sin(time * 0.95) * it.o.side; var dd = z - cam; if (it.ring >= 0) { var th = it.ring * 6.283 + time * 0.2, R = 1.5 + wide * 1.7; X += Math.cos(th) * R; z += Math.sin(th) * (0.95 + wide * 0.35); dd = z - cam; }
       if (dd < 1.3 || dd > 19) continue;
-      var al = sm((19 - dd) / 5.5) * sm((dd - 1.4) / 1.7); if (it.ev >= 0) al *= sm(SCN[it.sc].f[it.ev]); if (al < 0.01) continue;
+      var al = sm((19 - dd) / 5.5) * (/^(mango|blossom)/.test(it.id) || it.id === 'isle' && it.z - it.sc * GAP > 2 ? sm((dd - 5.4) / 3) : FAR.test(it.id) || it.id === 'isle' ? sm((dd - 4) / 1.9) : sm((dd - 1.4) / 1.7)); if (it.ev >= 0) al *= sm(SCN[it.sc].f[it.ev]); if (al < 0.01) continue;
       if (it.o.drive) { var away = Math.max(-1, Math.min(1, p - it.sc)), go2 = -away * 8 * it.o.drive - (calm ? 0 : 0.28 * Math.sin(time * 0.45)); X += go2; roll = -go2; }
       if (STEP[it.id] && !calm) { // step, hop, step, hop: each beat swaps the drawing at the top of the hop
         var bt = time * 1.9 + it.ph * 0.5, bf = bt - Math.floor(bt); if (Math.floor(bt + 0.5) % 2 && IMG[it.id + 'b']) im = IMG[it.id + 'b'];
@@ -432,14 +459,18 @@
     for (y = top; y < rc.height; y += st) { var dp = (y - top) / (rc.height - top), yy0 = y * 2 / res, off = (Math.sin(yy0 * 0.11 + time * 1.7) + 0.6 * Math.sin(yy0 * 0.043 - time * 1.1)) * (0.6 + dp * 4.2) * res / 2; wg.drawImage(rc, 0, y, rc.width, st, off, y, rc.width, st); }
     a = wg.createLinearGradient(0, top, 0, rc.height); a.addColorStop(0, 'rgba(0,0,0,.28)'); a.addColorStop(1, 'rgba(0,0,0,.6)'); wg.globalCompositeOperation = 'destination-out'; wg.fillStyle = a; wg.fillRect(0, top, rc.width, rc.height); wg.globalCompositeOperation = 'source-over';
     g.globalAlpha = 1; g.drawImage(wc, 0, 0, w, h);
-    // glints
-    g.fillStyle = '#fff8e0'; for (i = 0; i < 46; i++) { a = stars[i]; var yy = hy + (h - hy) * Math.pow(a[0], 1.6), tw = Math.sin(time * 1.6 + a[3] * 3); if (tw < 0.2) continue; g.globalAlpha = (tw - 0.2) * 0.42; var gw = 6 + 44 * (yy - hy) / (h - hy); g.fillRect(((a[1] * 1.9 + a[0] * 3.7) % 1) * w, yy, gw, 1.2); }
+    // sparkles on the water, soft at both ends
+    for (i = 0; i < 40; i++) { a = stars[i]; var yy = hy + (h - hy) * Math.pow(a[0], 1.6), tw = Math.sin(time * 1.3 + a[3] * 3); if (tw < 0.1) continue; g.globalAlpha = (tw - 0.1) * 0.5; var gw = 14 + 80 * (yy - hy) / (h - hy); g.drawImage(MIST, ((a[1] * 1.9 + a[0] * 3.7) % 1) * w - gw / 2, yy, gw, 2 + gw * 0.035); }
+    // mist along the shore, so there is no hard line between water and land
+    function veil(al, up, dn) { var m = g.createLinearGradient(0, hy - h * up, 0, hy + h * dn); m.addColorStop(0, rgb(haze, 0)); m.addColorStop(0.55, rgb(haze, al)); m.addColorStop(1, rgb(haze, 0)); g.globalAlpha = 1; g.fillStyle = m; g.fillRect(0, hy - h * up, w, h * (up + dn)); }
+    veil(0.7 - night * 0.2, 0.05, 0.06); var LAY = [14, 12.4, 11, 9.8, 8.8], ly = 0;
 
     for (i = 0; i < L.length; i++) {
-      it = L[i];
+      it = L[i]; while (ly < 5 && it.z - cam < LAY[ly]) { ly++; veil(0.13 - night * 0.01, 0.2, 0.08); }
       if (it.id === 'lights') { g.globalAlpha = it.al; g.save(); g.translate(it.x, it.y); lamps(g, it.S, time); g.restore(); continue; }
       if (!it.flat && !it.air) { var sw = it.W * (it.id === 'gate' || it.id === 'truss' ? 0 : 0.86), sh = Math.min(it.S * 0.34, sw * 0.2); g.globalAlpha = it.al * (1 - Math.min(0.5, it.up / it.S * 3)); if (sw) g.drawImage(shade, it.x - sw / 2, it.y - sh * 0.55, sw, sh); }
-      g.globalAlpha = it.al; g.save(); g.translate(it.x, it.y - it.up); if (it.rot && it.up > it.S * 0.6) { g.translate(0, -it.H); g.rotate(it.rot); g.translate(0, it.H); } else if (it.rot) g.rotate(it.rot); g.scale(it.fx, it.tall); if (it.id === 'dais' && it.up > it.S * 0.5) riser(g, it.W * 0.485, it.H * 0.30, it.up, -it.H * 0.03); g.drawImage(it.im, -it.W / 2, -it.H * (it.a - it.foot), it.W, it.H); if (it.shut) { g.globalAlpha = it.al * it.sha; g.drawImage(it.shut, -it.W / 2, -it.H * (it.a - it.foot), it.W, it.H); g.globalAlpha = it.al; }
+      g.globalAlpha = it.al; g.save(); g.translate(it.x, it.y - it.up); if (it.rot && it.up > it.S * 0.6) { g.translate(0, -it.H); g.rotate(it.rot); g.translate(0, it.H); } else if (it.rot) g.rotate(it.rot); g.scale(it.fx, it.tall); if (it.id === 'dais' && it.up > it.S * 0.5) riser(g, it.W * 0.485, it.H * 0.30, it.up, -it.H * 0.03); g.drawImage(it.im, -it.W / 2, -it.H * (it.a - it.foot), it.W, it.H); if (rich && FAR.test(it.id) && it.z - cam > 7.2) { var sf = soft(it.im); if (sf) { g.globalAlpha = it.al * Math.min(0.62, (it.z - cam - 7.2) * 0.3); g.drawImage(sf, -it.W / 2 * sf.width / (sf.width - 4), -it.H * (it.a - it.foot) - it.H * 2 / 150, it.W * sf.width / (sf.width - 4), it.H * 154 / 150); g.globalAlpha = it.al; } }
+      if (it.id === 'isle' || it.id === 'lawn') { g.globalAlpha = it.al * (0.95 - night * 0.5); g.drawImage(MIST, -it.W * 0.62, it.H * 0.2, it.W * 1.24, it.H * 0.62); g.globalAlpha = it.al; } if (it.shut) { g.globalAlpha = it.al * it.sha; g.drawImage(it.shut, -it.W / 2, -it.H * (it.a - it.foot), it.W, it.H); g.globalAlpha = it.al; }
       if (it.id === 'car' && IMG.wheel) for (n = 0; n < 2; n++) { var wr = it.H * 0.0868; g.save(); g.translate(((n ? 1062 : 230) / 1300 - 0.5) * it.W, (946 / 1060 - 1 + it.foot) * it.H); g.rotate(it.roll * it.S / wr); g.drawImage(IMG.wheel, -wr * 1.196, -wr * 1.196, wr * 2.392, wr * 2.392); g.restore(); }
       var fl = FL[it.id]; if (fl) for (var n = 0; n < fl.length; n++) flame(g, (fl[n][0] - 0.5) * it.W, -it.H + fl[n][1] * it.H, (it.id === 'randal' ? it.S * 0.13 : it.id === 'diya' ? it.H * 0.42 : it.id === 'float' ? it.H * 0.3 : it.S * 0.11) * fl[n][2] * (1 + it.lit * 0.9), time, it.ph, Math.min(1, night + it.lit));
       g.restore();
@@ -447,12 +478,25 @@
     // garland across the top at the start and the end
     var tor = Math.max(1 - p * 2.2, 0), im2 = IMG.toran; if (im2 && tor > 0) { var tw2 = Math.max(w, h * 0.95), th2 = tw2 * im2.height / im2.width; g.globalAlpha = 1; g.save(); if (w > h * 0.7) { g.beginPath(); g.rect(0, 0, w / 2 - tw2 * 0.06, h); g.rect(w / 2 + tw2 * 0.06, 0, w, h); g.clip(); } // on wide screens the middle strand would hang behind the names
       g.drawImage(im2, w / 2 - tw2 / 2, -th2 * (0.42 + (1 - tor)) , tw2, th2); g.restore(); }
-    // falling petals
-    var pt = DROP[artOf(SCN[Math.round(p)])] ? yellowPetal() : IMG.petal; if (!calm && pt) for (i = 0; i < petals.length * (0.5 + wide * 0.5); i++) { a = petals[i]; var py = ((a[1] + time * 0.035 * a[4]) % 1.1) * h - 20, px = ((a[0] + Math.sin(time * 0.5 + a[3]) * 0.05 + time * 0.008) % 1.05) * w, ps = h * 0.016 * a[2]; g.globalAlpha = 0.85; g.save(); g.translate(px, py); g.rotate(time * a[4] + a[3]); g.scale(1, 0.55 + 0.45 * Math.sin(time * 2 * a[4] + a[3])); g.drawImage(pt, -ps / 2, -ps * 0.6, ps, ps * 1.2); g.restore(); }
+    // the whole picture glows softly: its own light, blurred and laid back over it
+    if (rich) {
+      var bw = bc.width, bh = bc.height; if ((beat = !beat)) { bg.setTransform(1, 0, 0, 1, 0, 0); bg.globalCompositeOperation = 'copy'; bg.globalAlpha = 1; bg.drawImage(cv, 0, 0, bw, bh); bd.setTransform(1, 0, 0, 1, 0, 0); bd.globalCompositeOperation = 'copy'; bd.drawImage(bc, 0, 0, bc2.width, bc2.height);
+      bd.globalCompositeOperation = 'multiply'; bd.drawImage(bc, 0, 0, bc2.width, bc2.height); } g.imageSmoothingQuality = 'high'; g.globalCompositeOperation = 'screen'; g.globalAlpha = 0.06 + night * 0.32; g.drawImage(bc2, 0, 0, w, h); g.globalCompositeOperation = 'soft-light'; g.globalAlpha = 0.34; g.drawImage(bc2, 0, 0, w, h); g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1;
+    }
+    // drifting lights: pale and round by day, like fireflies at night
+    if (!calm) for (i = 0; i < motes.length * (0.6 + wide * 0.4); i++) {
+      a = motes[i]; var my = 1.05 - ((a[1] + time * 0.012 * a[4]) % 1.15), mx = a[0] + Math.sin(time * 0.3 * a[4] + a[3]) * 0.04, tk = 0.5 + 0.5 * Math.sin(time * (0.7 + a[2]) + a[3]), orb = a[2] > 0.72, mr = h * (orb ? 0.012 + a[2] * 0.016 : 0.004 + a[2] * 0.006);
+      g.globalAlpha = (orb ? 0.2 + 0.16 * tk : 0.35 + 0.6 * tk) * Math.min(1, my * 6); if (night > 0.4 && !orb) { g.globalCompositeOperation = 'lighter'; mr *= 1.9; g.drawImage(glow, mx * w - mr, my * h - mr, mr * 2, mr * 2); g.globalCompositeOperation = 'source-over'; } else g.drawImage(orb ? ORB : DOT, mx * w - mr, my * h - mr, mr * 2, mr * 2);
+    }
+    // falling petals: soft, never edge-on, and a few large ones out of focus close to the eye
+    var gold = DROP[artOf(SCN[Math.round(p)])]; if (!calm) for (i = 0; i < petals.length * (0.6 + wide * 0.4); i++) {
+      a = petals[i]; var near = i % 7 === 0, ps = h * (near ? 0.036 : 0.015) * a[2], py = ((a[1] + time * (near ? 0.05 : 0.03) * a[4]) % 1.15) * h - h * 0.06, px = ((a[0] + Math.sin(time * 0.5 + a[3]) * 0.05 + time * 0.008) % 1.1 - 0.05) * w;
+      g.globalAlpha = near ? 0.38 : 0.9; g.save(); g.translate(px, py); g.rotate(time * a[4] * 0.7 + a[3]); g.scale(1, 0.62 + 0.38 * Math.sin(time * 1.6 * a[4] + a[3])); g.drawImage(gold ? (near ? GOLD2 : GOLD) : (near ? ROSE2 : ROSE), -ps / 2, -ps * 0.62, ps, ps * 1.25); g.restore();
+    }
     // petals thrown by a touch
     for (i = bits.length - 1; i >= 0; i--) {
-      a = bits[i]; var bt2 = time - a[5]; if (bt2 > 1.7) { bits.splice(i, 1); continue; } if (bt2 < 0) bt2 = 0; var bi = a[7] ? IMG.petal : yellowPetal(); if (!bi) continue; var bs = h * 0.017 * a[6];
-      g.globalAlpha = Math.min(1, (1.7 - bt2) * 1.6); g.save(); g.translate(a[0] + a[2] * h * 0.4 * bt2, a[1] + (a[3] * bt2 + 0.62 * bt2 * bt2) * h * 0.42); g.rotate(a[4] + bt2 * 5); g.scale(1, 0.5 + 0.5 * Math.sin(bt2 * 9 + a[4])); g.drawImage(bi, -bs / 2, -bs * 0.6, bs, bs * 1.2); g.restore();
+      a = bits[i]; var bt2 = time - a[5]; if (bt2 > 1.7) { bits.splice(i, 1); continue; } if (bt2 < 0) bt2 = 0; var bi = a[7] === 1 ? ROSE : GOLD, bs = h * 0.017 * a[6]; if (a[7] === 2) { bs *= 1.5 * (1 - bt2 / 1.8); g.globalAlpha = Math.min(1, (1.7 - bt2) * 1.2); g.globalCompositeOperation = 'lighter'; g.drawImage(glow, a[0] + a[2] * h * 0.6 * bt2 - bs, a[1] + a[3] * h * 0.3 * bt2 - bs, bs * 2, bs * 2); g.globalCompositeOperation = 'source-over'; continue; }
+      g.globalAlpha = Math.min(1, (1.7 - bt2) * 1.6); g.save(); g.translate(a[0] + a[2] * h * 0.4 * bt2, a[1] + (a[3] * bt2 + 0.62 * bt2 * bt2) * h * 0.42); g.rotate(a[4] + bt2 * 5); g.scale(1, 0.65 + 0.35 * Math.sin(bt2 * 9 + a[4])); g.drawImage(bi, -bs / 2, -bs * 0.6, bs, bs * 1.2); g.restore();
     }
     g.globalAlpha = 1;
   }
@@ -493,7 +537,7 @@
   function frame(now) {
     requestAnimationFrame(frame); if (!ready) return;
     var dt = Math.max(0, now - last), H = pageH(), i; last = now;
-    if (dt < 200 && !document.hidden) { frames++; slow += dt; if (frames === 50) { if (slow / frames > 34 && quality > 0.5) { quality *= 0.75; layout(); } frames = slow = 0; } }
+    if (dt < 200 && !document.hidden) { frames++; slow += dt; if (frames === 50) { if (slow / frames > 34) { if (!lite) lite = true; else if (quality > 0.5) { quality *= 0.75; layout(); } } frames = slow = 0; } }
     if (glide) { // a tap on a dot, a key, or the last bit of a scroll
       if (glide.t < 0) glide.t = now; var k = Math.min(1, (now - glide.t) / glide.d);
       sc.scrollTop = glide.a + (glide.b - glide.a) * (k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2); if (k === 1) glide = null;
@@ -564,7 +608,7 @@
   }
   function show(id) { return one(id).then(function () { $('bar').style.width = Math.round(++done / now0.length * 100) + '%'; }); }
   var fonts = document.fonts && document.fonts.load ? Promise.all(['20px Shaadi', '20px Vivah'].map(function (x) { return document.fonts.load(x, 'અA'); })).catch(function () {}) : null;
-  var start = function () { if (ready) return; ready = true; last = performance.now(); sc.scrollTop = 0; layout(true); showCards(); document.body.classList.remove('loading'); $('loader').classList.add('done'); setTimeout(function () { $('loader').style.display = 'none'; }, 800); setTimeout(function () { nudge(true); }, 3500); };
+  var start = function () { if (ready) return; ready = true; last = performance.now(); sc.scrollTop = 0; layout(true); showCards(); document.body.classList.remove('loading'); $('loader').classList.add('done'); setTimeout(function () { $('loader').style.display = 'none'; }, 1100); setTimeout(function () { nudge(true); }, 3500); };
   Promise.all(now0.map(show).concat(fonts)).then(function () { later.forEach(one); setTimeout(start, 500); }); // the later scenes load while the first ones play
   setTimeout(start, 20000); // very slow line: begin with whatever has arrived
   requestAnimationFrame(frame);
